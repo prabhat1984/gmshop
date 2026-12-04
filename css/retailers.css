@@ -1,0 +1,379 @@
+.retailer-hero {
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 255, 255, .18), transparent 25%),
+    linear-gradient(118deg, #0f766e 0%, #148c83 47%, #f97316 100%);
+}
+
+.retailer-hero h1 {
+  max-width: 760px;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+}
+
+.retailer-eyebrow,
+.retailer-kicker {
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.retailer-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .38);
+  border-radius: 999px;
+  padding: .55rem .9rem;
+  background: rgba(15, 23, 42, .16);
+}
+
+.retailer-hero-copy {
+  max-width: 650px;
+  color: rgba(255, 255, 255, .88);
+}
+
+.retailer-primary-cta {
+  color: #115e59;
+}
+
+.retailer-primary-cta:hover {
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.retailer-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  color: rgba(255, 255, 255, .93);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.retailer-hero-points i {
+  color: #a7f3d0;
+}
+
+.retailer-banner-art {
+  position: relative;
+  min-height: 350px;
+  padding: 1.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 1.5rem;
+  background: linear-gradient(140deg, rgba(255, 255, 255, .22), rgba(15, 23, 42, .18));
+  box-shadow: 0 24px 60px rgba(15, 23, 42, .18);
+}
+
+.retailer-art-heading,
+.retailer-dashboard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.retailer-art-heading {
+  margin-bottom: 1.2rem;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.retailer-art-heading i {
+  color: #fde68a;
+  font-size: 1.35rem;
+}
+
+.retailer-dashboard {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border: 1px solid rgba(226, 232, 240, .9);
+  border-radius: 1rem;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 18px 34px rgba(15, 23, 42, .18);
+  transform: rotate(-2deg);
+}
+
+.retailer-dashboard-top {
+  padding: .85rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.retailer-dashboard-mark {
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.retailer-live-dot {
+  border-radius: 999px;
+  padding: .28rem .55rem;
+  background: #ecfdf5;
+  color: #047857;
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.retailer-dashboard-body {
+  display: grid;
+  min-height: 188px;
+  grid-template-columns: 48px 1fr;
+}
+
+.retailer-dashboard-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem .5rem;
+  background: #f8fafc;
+  color: #64748b;
+}
+
+.retailer-dashboard-nav .active {
+  color: #0f766e;
+}
+
+.retailer-store-preview {
+  padding: 1.2rem 1.4rem;
+}
+
+.retailer-mini-label {
+  color: #0f766e;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+}
+
+.retailer-store-preview h2 {
+  margin: .25rem 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.retailer-store-preview p {
+  margin-bottom: .85rem;
+  color: #64748b;
+  font-size: .75rem;
+}
+
+.retailer-product-preview {
+  display: flex;
+  gap: .55rem;
+}
+
+.retailer-product-preview span {
+  display: grid;
+  width: 52px;
+  height: 42px;
+  place-items: center;
+  border-radius: .65rem;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 1.1rem;
+}
+
+.retailer-product-preview span:nth-child(2) {
+  background: #fff7ed;
+  color: #ea580c;
+}
+
+.retailer-product-preview span:nth-child(3) {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.retailer-art-mobile {
+  position: absolute;
+  right: .6rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: 205px;
+  padding: .75rem .85rem;
+  border: 1px solid #e2e8f0;
+  border-radius: .9rem;
+  background: #fff;
+  color: #0f172a;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, .2);
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.retailer-art-mobile > i:first-child {
+  color: #f97316;
+  font-size: 1.25rem;
+}
+
+.retailer-art-mobile > i:last-child {
+  color: #0f766e;
+}
+
+.retailer-art-spark {
+  position: absolute;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+}
+
+.retailer-art-spark-one {
+  top: 4.7rem;
+  right: 1.6rem;
+}
+
+.retailer-art-spark-two {
+  bottom: 2.2rem;
+  left: 1rem;
+  color: #fde68a;
+}
+
+.retailer-section-heading {
+  max-width: 720px;
+}
+
+.retailer-kicker {
+  color: #0f766e;
+}
+
+.retailer-benefit-card {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid #e8edf2;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(15, 23, 42, .04);
+}
+
+.retailer-benefit-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 1.15rem;
+  place-items: center;
+  border-radius: 15px;
+  background: #fff7ed;
+  color: #ea580c;
+  font-size: 1.45rem;
+}
+
+.retailer-icon-teal {
+  background: #f0fdfa;
+  color: #0f766e;
+}
+
+.retailer-icon-blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.retailer-icon-gold {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.retailer-process-section,
+.retailer-faq-section {
+  background: #f1f5f9;
+}
+
+.retailer-step-card {
+  height: 100%;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.retailer-step-number {
+  display: inline-grid;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 1.1rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-size: .8rem;
+  font-weight: 800;
+}
+
+.retailer-prepare-card {
+  padding: 1.25rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.retailer-prepare-card ul {
+  padding-left: 1.2rem;
+  font-size: .92rem;
+}
+
+.retailer-prepare-card li + li {
+  margin-top: .4rem;
+}
+
+.retailer-contact-note {
+  color: #475569;
+  font-size: .95rem;
+}
+
+.retailer-contact-note a {
+  color: #0f766e;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.retailer-contact-note a:hover {
+  text-decoration: underline;
+}
+
+.retailer-form-card {
+  border-radius: 1.25rem;
+}
+
+.retailer-form-card .form-control:focus,
+.retailer-form-card .form-select:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 .2rem rgba(15, 118, 110, .15);
+}
+
+.retailer-faq {
+  max-width: 850px;
+}
+
+@media (max-width: 767.98px) {
+  .retailer-hero h1 {
+    font-size: clamp(2.35rem, 11vw, 3.4rem);
+  }
+
+  .retailer-banner-art {
+    min-height: 320px;
+    padding: 1.1rem;
+  }
+
+  .retailer-art-mobile {
+    right: .35rem;
+    bottom: .75rem;
+    width: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .retailer-hero *,
+  .retailer-form-card * {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
