@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-retailer-enquiry-form]').forEach((form) => {
-    const status = form.querySelector('[data-retailer-form-status]');
+    const status = form.parentElement.querySelector('[data-retailer-form-status]');
     if (!status) throw new Error('Retailer enquiry form is missing its status message.');
 
     form.addEventListener('submit', (event) => {

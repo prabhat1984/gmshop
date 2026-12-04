@@ -4,35 +4,188 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GMSHOP — Local Product Catalog</title>
-  <meta name="description" content="Browse product listings and details from GMSHOP. Add-to-cart opens a QR code to gmshop.in; orders are not placed on this website.">
+  <meta name="description" content="Explore GMSHOP products, learn the planned customer app journey and discover local retailers.">
   <link rel="icon" type="image/jpeg" href="assets/gmshop-logo.jpeg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
   <style>
-    .catalog-hero {
-      padding: 48px 0 32px;
+    .home-banner-slide {
+      display: flex;
+      min-height: 460px;
+      align-items: center;
+      padding: 48px 0 68px;
       color: #fff;
-      background: linear-gradient(125deg, #115e59, #0f766e 54%, #f97316);
     }
 
-    .catalog-hero h1 {
-      max-width: 760px;
+    .home-banner-app {
+      background: linear-gradient(120deg, #0f766e, #0d9488 55%, #f97316);
+    }
+
+    .home-banner-retailer {
+      background: linear-gradient(120deg, #0f172a, #164e63 55%, #0f766e);
+    }
+
+    .home-banner-local {
+      background: #f8fafc;
+    }
+
+    .home-banner-copy {
+      max-width: 580px;
+    }
+
+    .home-banner-kicker {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, .45);
+      border-radius: 999px;
+      padding: .5rem .85rem;
+      background: rgba(15, 23, 42, .16);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+    }
+
+    .home-banner-copy h1 {
+      margin-top: 1rem;
       font-weight: 900;
-      letter-spacing: -0.035em;
+      letter-spacing: -.04em;
     }
 
-    .catalog-hero p {
-      max-width: 680px;
-      color: rgba(255, 255, 255, .9);
+    .home-banner-copy p {
+      color: rgba(255, 255, 255, .88);
     }
 
-    .catalog-banner {
+    .home-banner-app-steps,
+    .home-banner-retailer-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .home-banner-retailer-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-banner-mini-step {
+      min-height: 142px;
+      padding: 1rem;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 1rem;
+      background: rgba(255, 255, 255, .14);
+      backdrop-filter: blur(8px);
+    }
+
+    .home-banner-mini-step i {
+      display: block;
+      margin-bottom: .75rem;
+      color: #fde68a;
+      font-size: 1.55rem;
+    }
+
+    .home-banner-mini-step strong {
+      display: block;
+      font-size: .96rem;
+    }
+
+    .home-banner-mini-step span {
+      display: block;
+      margin-top: .25rem;
+      color: rgba(255, 255, 255, .8);
+      font-size: .78rem;
+    }
+
+    .home-banner-art {
+      position: relative;
+      padding: 1.4rem;
+      border: 1px solid rgba(255, 255, 255, .35);
+      border-radius: 1.4rem;
+      background: rgba(255, 255, 255, .12);
+      box-shadow: 0 22px 50px rgba(15, 23, 42, .2);
+    }
+
+    .home-banner-art-window {
+      padding: 1.2rem;
+      border-radius: 1rem;
+      background: #fff;
+      color: #0f172a;
+    }
+
+    .home-banner-art-window h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .home-banner-art-products {
+      display: flex;
+      gap: .6rem;
+      margin-top: 1rem;
+    }
+
+    .home-banner-art-products span {
+      display: grid;
+      width: 54px;
+      height: 48px;
+      place-items: center;
+      border-radius: .75rem;
+      background: #f0fdfa;
+      color: #0f766e;
+      font-size: 1.4rem;
+    }
+
+    .home-banner-image {
       display: block;
       width: 100%;
       height: auto;
       border-radius: 1rem;
       box-shadow: 0 16px 36px rgba(15, 23, 42, .2);
+    }
+
+    .home-banner-image-wrap {
+      width: calc(100% - 6rem);
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .home-banner-image-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: .8rem;
+      color: #334155;
+    }
+
+    .home-banner-carousel .carousel-indicators {
+      margin-bottom: .75rem;
+    }
+
+    .home-banner-carousel .carousel-indicators [data-bs-target] {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      border-radius: 50%;
+    }
+
+    .home-banner-carousel .carousel-control-prev,
+    .home-banner-carousel .carousel-control-next {
+      width: 5%;
+    }
+
+    .home-customer-journey {
+      background: #f1f5f9;
+    }
+
+    .home-app-cta {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: linear-gradient(115deg, #0f172a, #164e63 60%, #0f766e);
+      color: #fff;
+    }
+
+    .home-app-cta p {
+      max-width: 700px;
+      color: rgba(255, 255, 255, .82);
     }
 
     .catalog-toolbar {
@@ -164,6 +317,37 @@
     }
 
     @media (max-width: 767.98px) {
+      .home-banner-slide {
+        min-height: 520px;
+        padding: 40px 0 64px;
+      }
+
+      .home-banner-app-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .home-banner-retailer-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .home-banner-mini-step {
+        min-height: 112px;
+        padding: .8rem;
+      }
+
+      .home-banner-copy h1 {
+        font-size: 2.35rem;
+      }
+
+      .home-banner-image-wrap {
+        width: calc(100% - 2rem);
+      }
+
+      .home-banner-image-caption {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
       .catalog-toolbar {
         grid-template-columns: 1fr;
       }
@@ -172,18 +356,140 @@
         flex-direction: column;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-banner-carousel .carousel-item {
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
   <div id="site-nav"></div>
 
-  <header class="catalog-hero">
-    <div class="container">
-      <h1 class="display-5 mb-3">Browse products from local stores</h1>
-      <p class="lead mb-4">Explore product listings and details. Scan the QR code to open gmshop.in on your phone.</p>
-      <img class="catalog-banner" src="assets/gmshop-home-banner.jpeg" alt="GMSHOP local shopping and delivery banner">
+  <section id="homeBannerCarousel" class="carousel slide home-banner-carousel" data-bs-ride="carousel" data-bs-interval="7000" data-bs-pause="hover" aria-label="GMSHOP homepage banners">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#homeBannerCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Show customer app banner"></button>
+      <button type="button" data-bs-target="#homeBannerCarousel" data-bs-slide-to="1" aria-label="Show retailer banner"></button>
+      <button type="button" data-bs-target="#homeBannerCarousel" data-bs-slide-to="2" aria-label="Show GMSHOP local shopping banner"></button>
     </div>
-  </header>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <div class="home-banner-slide home-banner-app">
+          <div class="container">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-5">
+                <div class="home-banner-copy">
+                  <span class="home-banner-kicker"><i class="bi bi-phone me-2" aria-hidden="true"></i>GMSHOP CUSTOMER APP</span>
+                  <h1 class="display-5">Your neighborhood shop, just a tap away.</h1>
+                  <p class="lead mt-3">Discover the planned GMSHOP app experience—from signing in to shopping and tracking your order.</p>
+                  <a class="btn btn-light btn-lg fw-bold mt-2" href="download.html">Get GMSHOP App</a>
+                  <p class="small mt-3 mb-0 text-white-50">App download details will be shared when available.</p>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="home-banner-app-steps">
+                  <div class="home-banner-mini-step">
+                    <i class="bi bi-download" aria-hidden="true"></i>
+                    <strong>Get the app</strong>
+                    <span>Find download details on GMSHOP.</span>
+                  </div>
+                  <div class="home-banner-mini-step">
+                    <i class="bi bi-phone-vibrate" aria-hidden="true"></i>
+                    <strong>Sign in with OTP</strong>
+                    <span>Access your customer account.</span>
+                  </div>
+                  <div class="home-banner-mini-step">
+                    <i class="bi bi-bag-check" aria-hidden="true"></i>
+                    <strong>Start shopping</strong>
+                    <span>Explore local products in the app.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="home-banner-slide home-banner-retailer">
+          <div class="container">
+            <div class="row align-items-center g-4">
+              <div class="col-lg-5">
+                <div class="home-banner-copy">
+                  <span class="home-banner-kicker"><i class="bi bi-shop me-2" aria-hidden="true"></i>FOR LOCAL RETAILERS</span>
+                  <h2 class="display-5 fw-bold mt-3">Bring your shop to GMSHOP.</h2>
+                  <p class="lead mt-3">Introduce your store to nearby customers and start a retailer onboarding enquiry.</p>
+                  <button type="button" class="btn btn-light btn-lg fw-bold mt-2" data-bs-toggle="modal" data-bs-target="#homeRetailerModal">Start retailer enquiry</button>
+                  <a class="d-inline-block text-white fw-semibold ms-sm-3 mt-3" href="retailers.html">See onboarding steps</a>
+                </div>
+              </div>
+              <div class="col-lg-7">
+                <div class="home-banner-art">
+                  <div class="home-banner-art-window">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                      <span class="fw-bold"><i class="bi bi-shop-window text-teal me-2" aria-hidden="true"></i>Your local store</span>
+                      <span class="badge rounded-pill text-bg-success">RETAILER PREVIEW</span>
+                    </div>
+                    <h2>Ready to be discovered?</h2>
+                    <p class="small text-secondary mb-0">A digital storefront for your neighborhood business.</p>
+                    <div class="home-banner-art-products" aria-hidden="true">
+                      <span><i class="bi bi-basket2"></i></span>
+                      <span><i class="bi bi-cup-hot"></i></span>
+                      <span><i class="bi bi-house-heart"></i></span>
+                    </div>
+                  </div>
+                  <div class="home-banner-retailer-steps mt-3">
+                    <div class="home-banner-mini-step">
+                      <i class="bi bi-ui-checks" aria-hidden="true"></i>
+                      <strong>Easy application</strong>
+                      <span>Share your store details.</span>
+                    </div>
+                    <div class="home-banner-mini-step">
+                      <i class="bi bi-shield-check" aria-hidden="true"></i>
+                      <strong>Store review</strong>
+                      <span>Understand the next steps.</span>
+                    </div>
+                    <div class="home-banner-mini-step">
+                      <i class="bi bi-person-check" aria-hidden="true"></i>
+                      <strong>Guided onboarding</strong>
+                      <span>Get help preparing your store.</span>
+                    </div>
+                    <div class="home-banner-mini-step">
+                      <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                      <strong>Grow local reach</strong>
+                      <span>Help nearby shoppers discover you.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <div class="home-banner-local">
+          <div class="home-banner-image-wrap py-4 py-md-5">
+            <img class="home-banner-image" src="assets/gmshop-home-banner.jpeg" alt="GMSHOP local shopping and delivery banner">
+            <div class="home-banner-image-caption">
+              <div>
+                <h2 class="h5 fw-bold mb-1">Everyday shopping, closer to home</h2>
+                <p class="small text-secondary mb-0">Browse the GMSHOP product catalog.</p>
+              </div>
+              <a class="btn btn-brand" href="#catalog">Browse catalog <i class="bi bi-arrow-down ms-1" aria-hidden="true"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="prev" aria-label="Previous banner">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="next" aria-label="Next banner">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </section>
 
   <main>
     <section class="py-5" id="why-gmshop">
@@ -255,6 +561,63 @@
               <p class="small text-secondary mb-0">The QR currently opens gmshop.in. It does not transfer the selected product.</p>
             </article>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-customer-journey py-5" id="customer-journey">
+      <div class="container py-lg-3">
+        <div class="text-center mx-auto mb-4" style="max-width: 760px">
+          <span class="text-brand fw-bold small text-uppercase">In the GMSHOP customer app</span>
+          <h2 class="fw-bold mt-2">Customer Journey on GMSHOP</h2>
+          <p class="text-secondary mb-0">A planned app journey from sign-in to order tracking—simple steps to shop with local stores.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number"><i class="bi bi-phone" aria-hidden="true"></i></span>
+              <h3 class="h6 fw-bold">Login with OTP</h3>
+              <p class="small text-secondary mb-0">Sign in to the GMSHOP customer app using a one-time password.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number"><i class="bi bi-search" aria-hidden="true"></i></span>
+              <h3 class="h6 fw-bold">Search &amp; select</h3>
+              <p class="small text-secondary mb-0">Explore nearby stores, search products and select what you need.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number"><i class="bi bi-credit-card" aria-hidden="true"></i></span>
+              <h3 class="h6 fw-bold">Order &amp; pay</h3>
+              <p class="small text-secondary mb-0">Review your cart and pay through the available app checkout options.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number"><i class="bi bi-receipt" aria-hidden="true"></i></span>
+              <h3 class="h6 fw-bold">Track with Order ID</h3>
+              <p class="small text-secondary mb-0">Use your Order ID in the app to check the progress of your order.</p>
+            </article>
+          </div>
+        </div>
+        <div class="alert alert-warning border-0 mt-4 mb-0" role="note">
+          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
+          This describes the planned customer app journey. App ordering and payments are not available on this website; GMSHOP app downloads are coming soon.
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5" id="get-gmshop-app">
+      <div class="container">
+        <div class="home-app-cta p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+          <div>
+            <span class="badge rounded-pill bg-white text-dark mb-3"><i class="bi bi-phone me-1" aria-hidden="true"></i>CUSTOMER APP</span>
+            <h2 class="fw-bold mb-2">Get GMSHOP App</h2>
+            <p class="mb-0">The customer app is coming soon. Visit app availability for the latest download information.</p>
+          </div>
+          <a class="btn btn-light btn-lg fw-bold flex-shrink-0" href="download.html">Get GMSHOP App <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
