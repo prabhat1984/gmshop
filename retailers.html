@@ -192,9 +192,9 @@
                 <h3 class="h4 fw-bold mb-1">Retailer interest form</h3>
                 <p class="text-secondary small mb-4">Required fields are marked with <span class="text-danger">*</span>.</p>
 
-                <div id="retailer-form-status" class="alert alert-info d-none" role="status" aria-live="polite"></div>
+                <div id="retailer-form-status" class="alert alert-info d-none" data-retailer-form-status role="status" aria-live="polite"></div>
 
-                <form id="retailer-form" novalidate>
+                <form id="retailer-form" data-retailer-enquiry-form novalidate>
                   <div class="row g-3">
                     <div class="col-md-6">
                       <label for="retailer-contact-name" class="form-label fw-semibold">Your name <span class="text-danger">*</span></label>
@@ -240,7 +240,7 @@
                     </div>
                     <div class="col-12">
                       <div class="form-check">
-                        <input class="form-check-input" id="retailer-consent" type="checkbox" required>
+                        <input class="form-check-input" id="retailer-consent" name="contactConsent" type="checkbox" value="Yes" required>
                         <label class="form-check-label small" for="retailer-consent">
                           I agree that GMSHOP may use these details to contact me about retailer onboarding. <span class="text-danger">*</span>
                         </label>

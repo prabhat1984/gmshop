@@ -102,6 +102,67 @@
       height: auto;
     }
 
+    .home-benefit-card,
+    .home-step-card {
+      height: 100%;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 5px 18px rgba(15, 23, 42, .04);
+    }
+
+    .home-benefit-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      margin-bottom: 1rem;
+      place-items: center;
+      border-radius: 15px;
+      background: #fff7ed;
+      color: #ea580c;
+      font-size: 1.45rem;
+    }
+
+    .home-benefit-icon.teal {
+      background: #f0fdfa;
+      color: #0f766e;
+    }
+
+    .home-benefit-icon.blue {
+      background: #eff6ff;
+      color: #2563eb;
+    }
+
+    .home-step-number {
+      display: inline-grid;
+      width: 40px;
+      height: 40px;
+      margin-bottom: 1rem;
+      place-items: center;
+      border-radius: 50%;
+      background: #0f766e;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .home-retailer-cta {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: linear-gradient(115deg, #0f766e, #0d9488 58%, #f97316);
+      color: #fff;
+    }
+
+    .home-retailer-cta p {
+      max-width: 680px;
+      color: rgba(255, 255, 255, .88);
+    }
+
+    .retailer-modal-note {
+      font-size: .82rem;
+      color: #64748b;
+    }
+
     @media (max-width: 767.98px) {
       .catalog-toolbar {
         grid-template-columns: 1fr;
@@ -125,6 +186,79 @@
   </header>
 
   <main>
+    <section class="py-5" id="why-gmshop">
+      <div class="container py-lg-3">
+        <div class="text-center mx-auto mb-4" style="max-width: 720px">
+          <span class="text-brand fw-bold small text-uppercase">Local shopping, made simple</span>
+          <h2 class="fw-bold mt-2">Why GMSHOP?</h2>
+          <p class="text-secondary mb-0">A convenient way to explore neighborhood stores and see product information before continuing to GMSHOP.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <article class="home-benefit-card">
+              <span class="home-benefit-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
+              <h3 class="h5 fw-bold">Discover local stores</h3>
+              <p class="text-secondary mb-0">Explore a neighborhood-focused catalog of everyday products and local retailers.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="home-benefit-card">
+              <span class="home-benefit-icon teal"><i class="bi bi-card-text" aria-hidden="true"></i></span>
+              <h3 class="h5 fw-bold">Know the product details</h3>
+              <p class="text-secondary mb-0">Check the item description, pack size, listed price and store from one place.</p>
+            </article>
+          </div>
+          <div class="col-md-4">
+            <article class="home-benefit-card">
+              <span class="home-benefit-icon blue"><i class="bi bi-qr-code-scan" aria-hidden="true"></i></span>
+              <h3 class="h5 fw-bold">Continue with a QR scan</h3>
+              <p class="text-secondary mb-0">Choose “Add to Cart” to open a QR code for gmshop.in. This website does not place orders.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5 bg-white" id="how-it-works">
+      <div class="container py-lg-3">
+        <div class="text-center mx-auto mb-4" style="max-width: 720px">
+          <span class="text-brand fw-bold small text-uppercase">Four simple steps</span>
+          <h2 class="fw-bold mt-2">How it works</h2>
+          <p class="text-secondary mb-0">Browse products on the website, then scan to open GMSHOP on your phone.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number">1</span>
+              <h3 class="h6 fw-bold">Browse the catalog</h3>
+              <p class="small text-secondary mb-0">Search or filter the product list by category.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number">2</span>
+              <h3 class="h6 fw-bold">View product details</h3>
+              <p class="small text-secondary mb-0">Open a product to review its description, pack size, price and store.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number">3</span>
+              <h3 class="h6 fw-bold">Choose “Add to Cart”</h3>
+              <p class="small text-secondary mb-0">A popup displays a QR code; no cart or checkout is created on this site.</p>
+            </article>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <article class="home-step-card">
+              <span class="home-step-number">4</span>
+              <h3 class="h6 fw-bold">Scan to open GMSHOP</h3>
+              <p class="small text-secondary mb-0">The QR currently opens gmshop.in. It does not transfer the selected product.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="py-5" id="catalog">
       <div class="container">
         <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
@@ -151,6 +285,24 @@
 
         <div class="row g-4" id="product-grid" aria-live="polite"></div>
         <p class="small text-secondary mt-4 mb-0">Product names, prices, merchants and availability shown here are sample catalog data.</p>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container">
+        <div class="home-retailer-cta p-4 p-md-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+          <div>
+            <span class="badge rounded-pill bg-white text-success mb-3">FOR LOCAL RETAILERS</span>
+            <h2 class="fw-bold mb-2">Want to Shop Online?</h2>
+            <p class="mb-0">Bring your local store to GMSHOP. Start a retailer onboarding enquiry and our team can guide you through the next steps.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-3">
+            <button type="button" class="btn btn-light btn-lg fw-bold" data-bs-toggle="modal" data-bs-target="#homeRetailerModal">
+              Open retailer form
+            </button>
+            <a class="btn btn-outline-light btn-lg" href="retailers.html">Onboarding details</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -200,12 +352,88 @@
     </div>
   </div>
 
+  <div class="modal fade" id="homeRetailerModal" tabindex="-1" aria-labelledby="home-retailer-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <div>
+            <span class="text-brand fw-bold small text-uppercase">GMSHOP Retailer Onboarding</span>
+            <h2 class="modal-title fs-4 fw-bold mt-1" id="home-retailer-title">Tell us about your store</h2>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close retailer form"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="text-secondary">Share your details to start an enquiry. Your email app will open with a draft for you to review.</p>
+          <div class="alert alert-info d-none" data-retailer-form-status role="status" aria-live="polite"></div>
+          <form data-retailer-enquiry-form novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="home-retailer-contact" class="form-label fw-semibold">Your name <span class="text-danger">*</span></label>
+                <input class="form-control" id="home-retailer-contact" name="contactName" autocomplete="name" minlength="2" maxlength="80" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="home-retailer-shop" class="form-label fw-semibold">Shop / business name <span class="text-danger">*</span></label>
+                <input class="form-control" id="home-retailer-shop" name="shopName" autocomplete="organization" minlength="2" maxlength="100" required>
+                <div class="invalid-feedback">Please enter your shop or business name.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="home-retailer-phone" class="form-label fw-semibold">Mobile number <span class="text-danger">*</span></label>
+                <input class="form-control" id="home-retailer-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required>
+                <div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="home-retailer-email" class="form-label fw-semibold">Email address <span class="text-danger">*</span></label>
+                <input class="form-control" id="home-retailer-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required>
+                <div class="invalid-feedback">Enter a valid email address.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="home-retailer-location" class="form-label fw-semibold">City and shop locality <span class="text-danger">*</span></label>
+                <input class="form-control" id="home-retailer-location" name="location" autocomplete="address-level2" minlength="2" maxlength="120" placeholder="City, area or neighbourhood" required>
+                <div class="invalid-feedback">Please enter your city and shop locality.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="home-retailer-category" class="form-label fw-semibold">Main product category <span class="text-danger">*</span></label>
+                <select class="form-select" id="home-retailer-category" name="category" required>
+                  <option value="" selected disabled>Select a category</option>
+                  <option>Grocery &amp; daily essentials</option>
+                  <option>Fresh food &amp; dairy</option>
+                  <option>Electronics</option>
+                  <option>Fashion &amp; accessories</option>
+                  <option>Home &amp; lifestyle</option>
+                  <option>Other</option>
+                </select>
+                <div class="invalid-feedback">Please select your main product category.</div>
+              </div>
+              <div class="col-12">
+                <label for="home-retailer-message" class="form-label fw-semibold">A little about your store <span class="text-secondary fw-normal">(optional)</span></label>
+                <textarea class="form-control" id="home-retailer-message" name="message" rows="3" maxlength="500" placeholder="What products do you offer?"></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" id="home-retailer-consent" name="contactConsent" type="checkbox" value="Yes" required>
+                  <label class="form-check-label small" for="home-retailer-consent">I agree that GMSHOP may contact me about retailer onboarding. <span class="text-danger">*</span></label>
+                  <div class="invalid-feedback">Please confirm before preparing your enquiry.</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <button class="btn btn-brand btn-lg w-100" type="submit">Prepare retailer enquiry</button>
+                <p class="small text-secondary mt-3 mb-0">Your enquiry is sent only after you press Send in your email app. This website does not store applications.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="site-footer"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/retailers.js"></script>
   <script>
     const QR_DESTINATION = 'https://gmshop.in';
     const PRODUCTS = [
