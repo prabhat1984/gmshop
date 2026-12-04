@@ -27,20 +27,9 @@
     }
 
     .home-banner-local {
-      position: relative;
       height: 520px;
       overflow: hidden;
-      background: linear-gradient(120deg, #0f766e, #f8fafc 48%, #f97316);
-    }
-
-    .home-banner-local::before {
-      position: absolute;
-      inset: -18px;
-      background: url('assets/gmshop-home-banner.jpeg') center / cover no-repeat;
-      content: "";
-      filter: blur(18px);
-      opacity: .38;
-      transform: scale(1.04);
+      background: #0f766e;
     }
 
     .home-banner-copy {
@@ -147,22 +136,16 @@
     }
 
     .home-banner-image {
-      position: relative;
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      object-position: center;
     }
 
     .home-banner-image-wrap {
-      display: flex;
       width: 100%;
       height: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem 2rem;
     }
 
     .home-banner-carousel .carousel-indicators {
@@ -332,7 +315,8 @@
       }
 
       .home-banner-local {
-        height: 300px;
+        height: auto;
+        aspect-ratio: 16 / 9;
       }
 
       .home-banner-app-steps {
@@ -353,7 +337,7 @@
       }
 
       .home-banner-image-wrap {
-        padding: .5rem;
+        height: 100%;
       }
 
       .catalog-toolbar {
