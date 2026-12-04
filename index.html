@@ -9,6 +9,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
+  <link href="css/launch-countdown.css" rel="stylesheet">
   <style>
     .home-banner-slide {
       display: flex;
@@ -775,6 +776,40 @@
     </div>
   </div>
 
+  <div class="modal fade launch-countdown-modal" id="launchCountdownModal" tabindex="-1" aria-labelledby="launch-countdown-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content launch-countdown-content border-0">
+        <button type="button" class="btn-close btn-close-white launch-countdown-close" data-bs-dismiss="modal" aria-label="Close launch countdown"></button>
+        <div class="launch-countdown-decoration launch-countdown-decoration-one" aria-hidden="true"></div>
+        <div class="launch-countdown-decoration launch-countdown-decoration-two" aria-hidden="true"></div>
+        <div class="launch-countdown-body text-center">
+          <span class="launch-countdown-eyebrow"><i class="bi bi-stars me-2" aria-hidden="true"></i>THE NEIGHBOURHOOD IS GETTING CLOSER</span>
+          <div class="launch-countdown-app-icon" aria-hidden="true"><i class="bi bi-bag-heart-fill"></i></div>
+          <p class="launch-countdown-date mb-2">1 January 2027 <span>· IST</span></p>
+          <h2 class="launch-countdown-title" id="launch-countdown-title">The GMSHOP app experience is almost here.</h2>
+          <p class="launch-countdown-copy mx-auto">Your neighbourhood marketplace is coming to your phone. Save the date for the GMSHOP app launch.</p>
+
+          <div class="launch-countdown-clock" role="timer" aria-label="Countdown to the GMSHOP app launch" aria-live="off">
+            <div class="launch-countdown-unit"><span id="launch-countdown-days">00</span><small>Days</small></div>
+            <div class="launch-countdown-separator" aria-hidden="true">:</div>
+            <div class="launch-countdown-unit"><span id="launch-countdown-hours">00</span><small>Hours</small></div>
+            <div class="launch-countdown-separator" aria-hidden="true">:</div>
+            <div class="launch-countdown-unit"><span id="launch-countdown-minutes">00</span><small>Minutes</small></div>
+            <div class="launch-countdown-separator" aria-hidden="true">:</div>
+            <div class="launch-countdown-unit"><span id="launch-countdown-seconds">00</span><small>Seconds</small></div>
+          </div>
+
+          <p class="launch-countdown-status" id="launch-countdown-status" aria-live="polite">App download details will be shared here when they are officially available.</p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-4">
+            <a class="btn launch-countdown-primary" href="download.html">App availability <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
+            <button type="button" class="btn launch-countdown-secondary" data-bs-dismiss="modal">Maybe later</button>
+          </div>
+          <p class="launch-countdown-footnote mb-0">You can close this anytime. We’ll show it once per browser session.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="site-footer"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -917,5 +952,6 @@
     renderCategoryFilters();
     renderProducts();
   </script>
+  <script src="js/launch-countdown.js"></script>
 </body>
 </html>
