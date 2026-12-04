@@ -21,11 +21,11 @@ const TRAINING_VIDEOS = [
     src: '',
   },
   {
-    id: 'checkout-preview',
-    title: 'Checkout Preview',
-    duration: '3 min',
-    level: 'Easy',
-    description: 'Preview the basket and checkout flow. Live ordering and payments are not enabled.',
+    id: 'qr-code',
+    title: 'Open GMSHOP with QR',
+    duration: '1 min',
+    level: 'Beginner',
+    description: 'See how Add to Cart opens a QR code linking to gmshop.in. Orders are not placed on this website.',
     src: '',
   },
   {

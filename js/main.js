@@ -52,8 +52,8 @@ function renderLayout() {
         <div class="row g-4">
           <div class="col-lg-4">
             <img src="assets/gmshop-logo.jpeg" alt="GMSHOP" class="site-brand-logo mb-3">
-            <p class="small text-white-50">Shop from local neighbourhood stores for groceries,
-            daily essentials, electronics and gifts.</p>
+            <p class="small text-white-50">Browse product listings from local neighbourhood stores.
+            This website is a catalog preview and does not accept orders.</p>
           </div>
           <div class="col-6 col-lg-2">
             <h6 class="fw-bold mb-3">Explore</h6>
