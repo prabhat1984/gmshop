@@ -1,0 +1,2685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMSHOP (gmshop.in) — Local Merchant-to-Household Dispatch</title>
+  <meta name="description" content="Shop groceries, daily essentials, electronics and gifts from local merchants with GMSHOP hyperlocal delivery." />
+  <link rel="icon" type="image/jpeg" href="assets/gmshop-logo.jpeg" />
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE RESET (SELF-CONTAINED, ZERO EXTERNAL CSS)
+       ===================================================================== */
+    :root {
+      --teal: #0f766e;
+      --teal-dark: #115e59;
+      --teal-light: #14b8a6;
+      --teal-soft: #f0fdfa;
+      --coral: #f97316;
+      --coral-dark: #ea580c;
+      --coral-soft: #fff7ed;
+      --amber-warm: #fde68a;
+      --navy: #0f172a;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --emerald-bg: #dcfce7;
+      --emerald-text: #166534;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --radius-pill: 9999px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--slate-50);
+      color: var(--navy);
+      line-height: 1.55;
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       2. BUTTONS & BADGES
+       ===================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: var(--radius-md);
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.2;
+      padding: 12px 18px;
+      min-height: 44px;
+      transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      text-align: center;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background-color: var(--navy);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--teal);
+    }
+
+    .btn-coral {
+      background-color: var(--coral);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(249, 115, 22, 0.28);
+    }
+
+    .btn-coral:hover {
+      background-color: var(--coral-dark);
+    }
+
+    .btn-teal {
+      background-color: var(--teal);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.22);
+    }
+
+    .btn-teal:hover {
+      background-color: var(--teal-dark);
+    }
+
+    .btn-ghost-light {
+      background-color: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost-light:hover {
+      background-color: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-outline-dark {
+      background-color: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--slate-200);
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      line-height: 1.2;
+    }
+
+    /* =====================================================================
+       3. STICKY HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 68px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-logo {
+      display: block;
+      width: 142px;
+      height: 58px;
+      object-fit: cover;
+      object-position: center 50%;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 639px) {
+      .brand-logo {
+        width: 110px;
+        height: 46px;
+      }
+
+      #header-seller-btn {
+        display: none;
+      }
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.05;
+    }
+
+    .brand-name span {
+      color: var(--teal);
+    }
+
+    .brand-domain {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--coral-dark);
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .eta-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      color: var(--teal-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .eta-pill {
+        display: inline-flex;
+      }
+    }
+
+    .eta-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--coral);
+    }
+
+    .cart-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 13px;
+      min-height: 42px;
+      border-radius: var(--radius-md);
+      background-color: var(--coral-soft);
+      border: 1px solid #fed7aa;
+      color: var(--coral-dark);
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .cart-trigger:hover {
+      background-color: #ffedd5;
+    }
+
+    .cart-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: var(--radius-pill);
+      background-color: var(--coral);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-md);
+      background-color: var(--slate-100);
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    @media (min-width: 900px) {
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    .mobile-nav {
+      background-color: var(--white);
+      border-top: 1px solid var(--slate-200);
+      padding: 12px 16px 16px;
+    }
+
+    .mobile-nav a, .mobile-nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .mobile-nav a:hover, .mobile-nav button:hover {
+      background-color: var(--slate-100);
+      color: var(--teal);
+    }
+
+    /* =====================================================================
+       4. HERO SECTION & PIN/ETA CHECKER
+       ===================================================================== */
+    .hero-section {
+      background: linear-gradient(125deg, var(--teal-dark) 0%, var(--teal) 52%, var(--coral) 100%);
+      color: var(--white);
+      padding-top: 40px;
+      padding-bottom: 48px;
+    }
+
+    @media (min-width: 768px) {
+      .hero-section {
+        padding-top: 60px;
+        padding-bottom: 68px;
+      }
+    }
+
+    .hero-art-banner {
+      padding: 28px 0;
+      background-color: var(--slate-50);
+    }
+
+    .hero-art-banner img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.85fr;
+        gap: 36px;
+      }
+    }
+
+    .hero-badge {
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+    }
+
+    .hero-title {
+      margin: 14px 0 12px;
+      font-size: 2rem;
+      line-height: 1.12;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+    }
+
+    @media (min-width: 640px) {
+      .hero-title {
+        font-size: 2.75rem;
+      }
+    }
+
+    .hero-title .highlight {
+      color: var(--amber-warm);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 22px;
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.93);
+      max-width: 600px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-subtitle {
+        font-size: 1.08rem;
+      }
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-aisle-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .aisle-pill-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .aisle-pill-btn:hover {
+      background-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .pin-card {
+      background-color: var(--white);
+      color: var(--navy);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    @media (min-width: 640px) {
+      .pin-card {
+        padding: 24px;
+      }
+    }
+
+    .pin-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+
+    .pin-card-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+
+    .pin-card-title {
+      margin: 2px 0 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .pin-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--coral-soft);
+      color: var(--coral-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .pin-form-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .pin-input {
+      flex: 1;
+      min-width: 0;
+      padding: 11px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-200);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--navy);
+      background-color: var(--slate-50);
+    }
+
+    .pin-input:focus {
+      border-color: var(--teal);
+      background-color: var(--white);
+    }
+
+    .sample-pin-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 0.75rem;
+      color: var(--slate-500);
+    }
+
+    .sample-pin-chip {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+
+    .sample-pin-chip:hover {
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .pin-result-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(90deg, var(--teal-soft), var(--coral-soft));
+      border: 1px solid #ccfbf1;
+    }
+
+    .pin-result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pin-status-ok {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emerald-text);
+    }
+
+    .pin-eta-badge {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--coral);
+      color: var(--white);
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .pin-result-desc {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+    }
+
+    /* =====================================================================
+       5. CATEGORY AISLES & PRODUCT GRID
+       ===================================================================== */
+    .section-block {
+      padding-top: 52px;
+      padding-bottom: 52px;
+    }
+
+    @media (min-width: 768px) {
+      .section-block {
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+    }
+
+    .bg-white-surface {
+      background-color: var(--white);
+    }
+
+    .bg-slate-surface {
+      background-color: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .section-eyebrow.coral {
+      background-color: var(--coral-soft);
+      color: var(--coral-dark);
+    }
+
+    .section-heading {
+      margin: 10px 0 6px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      line-height: 1.18;
+    }
+
+    @media (min-width: 640px) {
+      .section-heading {
+        font-size: 2.15rem;
+      }
+    }
+
+    .section-sub {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--slate-600);
+      max-width: 640px;
+    }
+
+    .catalog-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .catalog-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .cart-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      border-radius: var(--radius-lg);
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .cart-subtotal-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+    }
+
+    .cart-subtotal-value {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .cat-tab {
+      padding: 9px 16px;
+      min-height: 40px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      background-color: var(--slate-100);
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+
+    .cat-tab:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .cat-tab.active {
+      background-color: var(--teal);
+      color: var(--white);
+      border-color: var(--teal);
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.22);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 560px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #99f6e4;
+    }
+
+    .product-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .product-emoji {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      flex-shrink: 0;
+    }
+
+    .product-aisle-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+    }
+
+    .product-title {
+      margin: 0 0 4px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .product-merchant {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+
+    .product-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-100);
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .product-unit {
+      font-size: 0.74rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius-md);
+      padding: 4px 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--teal);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover {
+      background-color: var(--teal-dark);
+    }
+
+    .qty-val {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--navy);
+    }
+
+    /* =====================================================================
+       6. 3-STEP SMARTPHONE WALKTHROUGH
+       ===================================================================== */
+    .walkthrough-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    @media (min-width: 960px) {
+      .walkthrough-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 36px;
+      }
+    }
+
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card-btn {
+      width: 100%;
+      text-align: left;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background-color: var(--white);
+      border: 2px solid var(--slate-200);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .step-card-btn.active {
+      border-color: var(--teal);
+      background-color: var(--teal-soft);
+      box-shadow: var(--shadow-md);
+    }
+
+    .step-num-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background-color: var(--slate-200);
+      color: var(--slate-700);
+      font-weight: 900;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-card-btn.active .step-num-box {
+      background-color: var(--teal);
+      color: var(--white);
+    }
+
+    .step-card-title {
+      margin: 0 0 4px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .step-card-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--slate-600);
+    }
+
+    .phone-frame {
+      max-width: 340px;
+      width: 100%;
+      margin: 0 auto;
+      background-color: var(--navy);
+      border-radius: 32px;
+      padding: 12px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .phone-screen {
+      background-color: var(--slate-50);
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .phone-topbar {
+      background-color: var(--white);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .phone-body {
+      padding: 18px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .phone-pill-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--teal), var(--coral));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .phone-screen-title {
+      margin: 0;
+      text-align: center;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .phone-screen-copy {
+      margin: 0;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--slate-600);
+    }
+
+    .phone-info-box {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      font-size: 0.8rem;
+      color: var(--slate-700);
+    }
+
+    .phone-footer {
+      background-color: var(--white);
+      padding: 8px 12px;
+      border-top: 1px solid var(--slate-200);
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--slate-500);
+    }
+
+    /* =====================================================================
+       7. WHY GMSHOP? & COMPARISON TOGGLE
+       ===================================================================== */
+    .why-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .why-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .toggle-group {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: var(--radius-md);
+      background-color: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      gap: 4px;
+    }
+
+    .toggle-btn {
+      padding: 8px 14px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--slate-700);
+    }
+
+    .toggle-btn.active-teal {
+      background-color: var(--teal);
+      color: var(--white);
+    }
+
+    .toggle-btn.active-coral {
+      background-color: var(--coral);
+      color: var(--white);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pillars-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pillar-card {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--teal-soft);
+      color: var(--teal-dark);
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .pillar-icon.coral {
+      background-color: var(--coral-soft);
+      color: var(--coral-dark);
+    }
+
+    .pillar-title {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .pillar-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--slate-600);
+    }
+
+    .comparison-panel {
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .comparison-panel {
+        padding: 28px;
+      }
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 860px) {
+      .comparison-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .compare-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 520px) {
+      .compare-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .compare-box-gmshop {
+      background-color: var(--white);
+      border: 2px solid var(--teal);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .compare-box-other {
+      background-color: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .compare-stat {
+      margin: 8px 0 4px;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    /* =====================================================================
+       8. SHOPKEEPER CTA BANNER & FOOTER
+       ===================================================================== */
+    .partner-banner {
+      background: linear-gradient(120deg, var(--teal), var(--teal-dark) 55%, var(--coral));
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 860px) {
+      .partner-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 36px 40px;
+      }
+    }
+
+    .partner-banner h2 {
+      margin: 10px 0 8px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.18;
+    }
+
+    @media (min-width: 640px) {
+      .partner-banner h2 {
+        font-size: 2.1rem;
+      }
+    }
+
+    .partner-banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 620px;
+    }
+
+    .site-footer {
+      background-color: var(--navy);
+      color: var(--slate-300);
+      padding-top: 48px;
+      padding-bottom: 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer-heading {
+      margin: 0 0 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--white);
+    }
+
+    .footer-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--slate-400);
+    }
+
+    .footer-list a:hover, .footer-list button:hover {
+      color: var(--teal-light);
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--slate-400);
+    }
+
+    @media (min-width: 640px) {
+      .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    /* =====================================================================
+       9. CART DRAWER & MODALS
+       ===================================================================== */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(15, 23, 42, 0.68);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: rgba(15, 23, 42, 0.58);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .cart-drawer {
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      background-color: var(--white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .drawer-footer {
+      padding: 16px 20px;
+      border-top: 1px solid var(--slate-200);
+      background-color: var(--slate-50);
+    }
+
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background-color: var(--slate-50);
+      border: 1px solid var(--slate-200);
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background-color: var(--slate-100);
+      color: var(--slate-700);
+      font-weight: 800;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .close-btn:hover {
+      background-color: var(--slate-200);
+      color: var(--navy);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-700);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--slate-200);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      background-color: var(--white);
+    }
+
+    .form-control:focus {
+      border-color: var(--teal);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .success-box {
+      padding: 16px;
+      border-radius: var(--radius-lg);
+      background-color: var(--teal-soft);
+      border: 1px solid #99f6e4;
+      color: var(--navy);
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       1. STICKY HEADER
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="GMSHOP gmshop.in Home">
+        <img class="brand-logo" src="assets/gmshop-logo.jpeg" alt="GMSHOP">
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#catalog-section">Aisles</a>
+        <a href="#walkthrough-section">How to Shop</a>
+        <a href="#why-section">Why GMSHOP?</a>
+        <a href="#partner-section">Shopkeepers</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="eta-pill tabular-nums" id="header-eta-badge">
+          <span class="eta-dot"></span>
+          <span id="header-eta-text">Sample 18m ETA • 122002</span>
+        </span>
+
+        <button type="button" class="cart-trigger tabular-nums" id="open-cart-btn" aria-label="Open Cart Drawer">
+          <span>Basket</span>
+          <span class="cart-count-badge" id="header-cart-count">0</span>
+        </button>
+
+        <button type="button" class="btn btn-primary" id="header-seller-btn" style="padding: 9px 14px; min-height: 42px; font-size: 0.82rem;">
+          List Shop
+        </button>
+
+        <button type="button" class="menu-toggle" id="mobile-menu-btn" aria-label="Toggle Menu" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav hidden" id="mobile-nav-drawer">
+      <a href="#catalog-section" class="mobile-nav-link">Local Aisles</a>
+      <a href="#walkthrough-section" class="mobile-nav-link">3-Step Order Walkthrough</a>
+      <a href="#why-section" class="mobile-nav-link">Why GMSHOP?</a>
+      <a href="#partner-section" class="mobile-nav-link">Become a Shopkeeper</a>
+      <button type="button" id="mobile-open-cart-btn">Open Basket &amp; Checkout</button>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       2. HERO SECTION & PIN / ETA CHECKER
+       ===================================================================== -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge hero-badge">
+          <span>●</span>
+          <span>Local Merchant Shopping • GMSHOP preview</span>
+        </span>
+
+        <h1 class="hero-title">
+          Direct Local Merchant Dispatch via <span class="highlight">gmshop.in</span>
+        </h1>
+
+        <p class="hero-subtitle">
+          Preview how GMSHOP could connect nearby households with local shops for groceries, daily essentials, electronics accessories, and gifts.
+        </p>
+
+        <div class="hero-cta-row">
+          <a href="#catalog-section" class="btn btn-primary">
+            <span>Explore Local Aisles</span>
+            <span>→</span>
+          </a>
+          <button type="button" class="btn btn-ghost-light" id="hero-list-shop-btn">
+            <span>List Your Shop</span>
+          </button>
+        </div>
+
+        <div class="hero-aisle-pills">
+          <span style="opacity: 0.85; font-weight: 700;">Jump to aisle:</span>
+          <button type="button" class="aisle-pill-btn hero-cat-jump" data-cat="Groceries & Fresh">Groceries &amp; Fresh</button>
+          <button type="button" class="aisle-pill-btn hero-cat-jump" data-cat="Daily Essentials">Daily Essentials</button>
+          <button type="button" class="aisle-pill-btn hero-cat-jump" data-cat="Electronics">Electronics</button>
+          <button type="button" class="aisle-pill-btn hero-cat-jump" data-cat="Gifts & Home">Gifts &amp; Home</button>
+        </div>
+      </div>
+
+      <!-- PIN Code & Dispatch ETA Checker -->
+      <div class="pin-card tabular-nums">
+        <div class="pin-card-head">
+          <div>
+            <span class="pin-card-eyebrow">Sample Zone Preview</span>
+            <h2 class="pin-card-title">PIN Code &amp; ETA Preview</h2>
+          </div>
+          <div class="pin-icon-box" aria-hidden="true">PIN</div>
+        </div>
+
+        <form class="pin-form-row" id="pin-checker-form">
+          <label for="pin-input" class="hidden">Enter 6-digit PIN code</label>
+          <input
+            type="text"
+            id="pin-input"
+            class="pin-input"
+            value="122002"
+            maxlength="6"
+            inputmode="numeric"
+            placeholder="Enter 6-digit PIN"
+          />
+          <button type="submit" class="btn btn-coral">Preview ETA</button>
+        </form>
+
+        <div class="sample-pin-row">
+          <span>Try PINs:</span>
+          <button type="button" class="sample-pin-chip" data-pin="122002">122002 (DLF Phase 2)</button>
+          <button type="button" class="sample-pin-chip" data-pin="110017">110017 (Malviya Nagar)</button>
+          <button type="button" class="sample-pin-chip" data-pin="560034">560034 (Koramangala)</button>
+        </div>
+
+        <div class="pin-result-box" id="pin-result-box">
+          <div class="pin-result-top">
+            <span class="pin-status-ok" id="pin-status-label">Sample estimate</span>
+            <span class="pin-eta-badge" id="pin-eta-value">18 mins</span>
+          </div>
+          <p class="pin-result-desc" id="pin-summary-text">
+            Example data: <strong>24 stores</strong> in <strong>Gurugram (122002)</strong> with a sample dispatch estimate.
+          </p>
+          <p class="small text-secondary mb-0">Illustrative only; GMSHOP service coverage and delivery times are not confirmed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero-art-banner" aria-label="GMSHOP hyperlocal delivery">
+    <div class="container">
+      <img src="assets/gmshop-home-banner.jpeg" alt="GMSHOP — local delivery, from nearby shops to your doorstep">
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       3. CATEGORY AISLES & INTERACTIVE PRODUCT GRID
+       ===================================================================== -->
+  <section id="catalog-section" class="section-block bg-white-surface">
+    <div class="container">
+      <div class="catalog-header">
+        <div>
+          <span class="section-eyebrow">Merchant Aisles • gmshop.in</span>
+          <h2 class="section-heading">Shop Local Aisles</h2>
+          <p class="section-sub">
+            Browse sample items and see basket totals update in this page preview.
+          </p>
+        </div>
+
+        <div class="cart-summary-bar tabular-nums">
+          <div>
+            <div class="cart-subtotal-label">Sample Basket Subtotal</div>
+            <div class="cart-subtotal-value" id="inline-cart-subtotal">₹0</div>
+          </div>
+          <button type="button" class="btn btn-coral" id="inline-open-cart-btn">
+            <span>View Basket</span>
+            <span id="inline-cart-count">(0)</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="category-tabs" role="tablist" aria-label="Product Aisles" id="category-tabs-bar">
+        <button type="button" class="cat-tab active" data-category="All Aisles">All Aisles</button>
+        <button type="button" class="cat-tab" data-category="Groceries & Fresh">Groceries &amp; Fresh</button>
+        <button type="button" class="cat-tab" data-category="Daily Essentials">Daily Essentials</button>
+        <button type="button" class="cat-tab" data-category="Electronics">Electronics</button>
+        <button type="button" class="cat-tab" data-category="Gifts & Home">Gifts &amp; Home</button>
+      </div>
+
+      <div class="products-grid tabular-nums" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       4. INTERACTIVE 3-STEP SMARTPHONE WALKTHROUGH
+       ===================================================================== -->
+  <section id="walkthrough-section" class="section-block bg-slate-surface">
+    <div class="container">
+      <div style="text-align: center; max-width: 680px; margin: 0 auto;">
+        <span class="section-eyebrow coral">How to Shop on GMSHOP</span>
+        <h2 class="section-heading">3-Step Order Walkthrough</h2>
+        <p class="section-sub" style="margin: 0 auto;">
+          Tap any step below to explore sample GMSHOP screens and interactions.
+        </p>
+      </div>
+
+      <div class="walkthrough-grid">
+        <div class="steps-stack tabular-nums">
+          <button type="button" class="step-card-btn active" id="step-btn-1" data-step="1">
+            <span class="step-num-box">01</span>
+            <div>
+              <h3 class="step-card-title">Set Your PIN &amp; Open gmshop.in Aisles</h3>
+              <p class="step-card-desc">Preview how a PIN code could be used to find local delivery areas.</p>
+            </div>
+          </button>
+
+          <button type="button" class="step-card-btn" id="step-btn-2" data-step="2">
+            <span class="step-num-box">02</span>
+            <div>
+              <h3 class="step-card-title">Build Your Basket Across Local Categories</h3>
+              <p class="step-card-desc">Combine groceries, household supplies, electronics accessories, and gifts with clear item totals.</p>
+            </div>
+          </button>
+
+          <button type="button" class="step-card-btn" id="step-btn-3" data-step="3">
+            <span class="step-num-box">03</span>
+            <div>
+              <h3 class="step-card-title">Confirm Checkout &amp; Receive Local Drop-Off</h3>
+              <p class="step-card-desc">Review the checkout preview. Live orders and delivery tracking are not enabled.</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="phone-frame tabular-nums">
+          <div class="phone-screen">
+            <div class="phone-topbar">
+              <span>GMSHOP Preview</span>
+              <span style="color: var(--coral-dark);">gmshop.in</span>
+            </div>
+
+            <div class="phone-body" id="phone-step-1">
+              <div class="phone-pill-icon">01</div>
+              <h3 class="phone-screen-title">PIN Zone Mapped</h3>
+              <p class="phone-screen-copy">Sample view of a future local-area match.</p>
+              <div class="phone-info-box">
+                <div><strong>Active Domain:</strong> gmshop.in</div>
+                <div><strong>Dispatch Model:</strong> Local store concept</div>
+              </div>
+              <button type="button" class="btn btn-teal" id="phone-next-1">Next: Pick Items →</button>
+            </div>
+
+            <div class="phone-body hidden" id="phone-step-2">
+              <div class="phone-pill-icon">02</div>
+              <h3 class="phone-screen-title">Local Aisles Ready</h3>
+              <p class="phone-screen-copy">Browse sample items from local-store categories.</p>
+              <div class="phone-info-box">
+                <div><strong>Pricing:</strong> Sample prices</div>
+                <div><strong>Fulfillment:</strong> Preview only</div>
+              </div>
+              <button type="button" class="btn btn-coral" id="phone-next-2">Next: Doorstep Dispatch →</button>
+            </div>
+
+            <div class="phone-body hidden" id="phone-step-3">
+              <div class="phone-pill-icon">03</div>
+              <h3 class="phone-screen-title">Checkout Preview</h3>
+              <p class="phone-screen-copy">This example does not place or dispatch an order.</p>
+              <div class="phone-info-box">
+                <div><strong>Route:</strong> Local Merchant → Household</div>
+                <div><strong>Status:</strong> No live order created</div>
+              </div>
+              <button type="button" class="btn btn-primary" id="phone-open-cart-3">Open Basket</button>
+            </div>
+
+            <div class="phone-footer">GMSHOP • Powered by gmshop.in</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       5. WHY GMSHOP? & COMPARISON TOGGLE
+       ===================================================================== -->
+  <section id="why-section" class="section-block bg-white-surface">
+    <div class="container">
+      <div class="why-header">
+        <div>
+          <span class="section-eyebrow">Why GMSHOP?</span>
+          <h2 class="section-heading">Local Merchant Dispatch vs. Distant Warehouses</h2>
+        </div>
+
+        <div class="toggle-group" role="group" aria-label="Compare Dispatch Mode">
+          <button type="button" class="toggle-btn active-teal" id="compare-tab-local">Local Merchant Dispatch</button>
+          <button type="button" class="toggle-btn" id="compare-tab-warehouse">vs. Distant Warehouses</button>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon">01</div>
+          <h3 class="pillar-title">Designed for Local Shopping</h3>
+          <p class="pillar-desc">The service concept focuses on connecting customers with nearby merchants.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon coral">02</div>
+          <h3 class="pillar-title">Clear Item Totals</h3>
+          <p class="pillar-desc">Preview sample item prices, basket subtotals, and delivery charges.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon">03</div>
+          <h3 class="pillar-title">Neighborhood Merchants</h3>
+          <p class="pillar-desc">Browse sample products from local-store categories in this preview.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-icon coral">04</div>
+          <h3 class="pillar-title">Built around Local Stores</h3>
+          <p class="pillar-desc">The GMSHOP concept connects local store counters with nearby households.</p>
+        </div>
+      </div>
+
+      <div class="comparison-panel tabular-nums">
+        <div class="comparison-grid">
+          <div>
+            <span class="section-eyebrow" id="compare-badge">Illustrative Comparison</span>
+            <h3 class="section-heading" id="compare-title" style="font-size: 1.45rem; margin-top: 8px;">
+              A Local-Shopping Experience, Designed for Your Neighborhood
+            </h3>
+            <p class="section-sub" id="compare-desc">
+              GMSHOP is designed around nearby merchants. Service areas, delivery routes and timings will be confirmed before launch.
+            </p>
+          </div>
+
+          <div class="compare-cards">
+            <div class="compare-box-gmshop">
+              <span class="badge" style="background-color: var(--teal-soft); color: var(--teal-dark);">GMSHOP (gmshop.in)</span>
+              <div class="compare-stat" style="color: var(--teal-dark);" id="gmshop-metric-val">Sample 12–25 Mins</div>
+              <p class="pillar-desc" id="gmshop-metric-sub">Illustrative example only; no delivery estimate is confirmed.</p>
+            </div>
+
+            <div class="compare-box-other">
+              <span class="badge" style="background-color: var(--slate-100); color: var(--slate-700);">Distant Warehouses</span>
+              <div class="compare-stat" style="color: var(--slate-700);" id="other-metric-val">Sample 1–3 Days</div>
+              <p class="pillar-desc" id="other-metric-sub">Illustrative comparison only.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small text-secondary mt-3 mb-0">All delivery timing and availability figures on this page are illustrative examples, not service promises.</p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       6. SHOPKEEPER PARTNER CTA BANNER
+       ===================================================================== -->
+  <section id="partner-section" class="section-block bg-slate-surface">
+    <div class="container">
+      <div class="partner-banner">
+        <div>
+          <span class="badge hero-badge">Shopkeeper Partner Program • gmshop.in</span>
+          <h2>Bring Your Local Store Online with GMSHOP</h2>
+          <p>
+            Preview how GMSHOP could help local merchants present products to nearby households.
+          </p>
+        </div>
+        <div style="flex-shrink: 0;">
+          <button type="button" class="btn btn-primary" id="banner-register-btn" style="padding: 14px 24px;">
+            <span>Register as a Shopkeeper</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       7. CLEAN FOOTER FOR GMSHOP (gmshop.in)
+       ===================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-name" style="color: var(--white); font-size: 1.35rem;">
+            GM<span style="color: var(--teal-light);">SHOP</span>
+          </div>
+          <div class="brand-domain" style="margin-bottom: 10px;">gmshop.in</div>
+          <p style="margin: 0; font-size: 0.86rem; color: var(--slate-400);">
+            Hyperlocal merchant-to-household ordering across groceries, daily essentials, electronics, and gifts.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="footer-list">
+            <li><a href="#catalog-section">Local Aisles</a></li>
+            <li><a href="#walkthrough-section">How to Shop</a></li>
+            <li><a href="#why-section">Why GMSHOP?</a></li>
+            <li><a href="#partner-section">Shopkeeper Program</a></li>
+            <li><a href="about.html">About GMSHOP</a></li>
+            <li><a href="services.html">Catalog preview</a></li>
+            <li><a href="training.html">Training videos</a></li>
+            <li><a href="download.html">App availability</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="complaint.html">Complaints</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Actions</h3>
+          <ul class="footer-list">
+            <li><button type="button" id="footer-cart-btn">Open Basket &amp; Checkout</button></li>
+            <li><button type="button" id="footer-seller-btn">List Your Shop</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contact</h3>
+          <ul class="footer-list">
+            <li>Website: gmshop.in</li>
+            <li>Email: support@gmshop.in</li>
+            <li>Helpline: +91 1800-120-4674</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 GMSHOP (gmshop.in). All rights reserved.</span>
+        <span>Preview site — catalog, zones and timings are samples; orders and shop applications are not submitted.</span>
+        <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       8. LIVE CART DRAWER
+       ===================================================================== -->
+  <div class="drawer-backdrop hidden" id="cart-drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title">
+    <aside class="cart-drawer tabular-nums">
+      <div class="drawer-header">
+        <div>
+          <h2 id="cart-drawer-title" style="margin: 0; font-size: 1.15rem; font-weight: 900;">Your Basket</h2>
+          <span style="font-size: 0.75rem; color: var(--slate-500);">GMSHOP • gmshop.in</span>
+        </div>
+        <button type="button" class="close-btn" id="close-cart-btn" aria-label="Close Basket">✕</button>
+      </div>
+
+      <div class="drawer-body" id="cart-items-container"></div>
+
+      <div class="drawer-footer">
+        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--slate-600); margin-bottom: 6px;">
+          <span>Items Subtotal</span>
+          <strong id="drawer-subtotal-val" style="color: var(--navy);">₹0</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--slate-600); margin-bottom: 10px;">
+          <span>Local Dispatch Fee</span>
+          <strong id="drawer-delivery-val" style="color: var(--teal-dark);">₹0</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 1.05rem; font-weight: 900; padding-top: 8px; border-top: 1px solid var(--slate-200); margin-bottom: 14px;">
+          <span>Total Payable</span>
+          <span id="drawer-total-val">₹0</span>
+        </div>
+        <button type="button" class="btn btn-coral" id="proceed-checkout-btn" style="width: 100%;">
+          Proceed to Checkout
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- =====================================================================
+       9. CHECKOUT MODAL
+       ===================================================================== -->
+  <div class="overlay-backdrop hidden" id="checkout-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+    <div class="modal-card tabular-nums">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <div>
+          <span class="section-eyebrow">Quick Checkout • gmshop.in</span>
+          <h2 id="checkout-modal-title" style="margin: 6px 0 0; font-size: 1.3rem; font-weight: 900;">Confirm Local Order</h2>
+        </div>
+        <button type="button" class="close-btn" id="close-checkout-btn" aria-label="Close Checkout">✕</button>
+      </div>
+
+      <form id="checkout-form">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="co-name" class="form-label">Full Name *</label>
+            <input type="text" id="co-name" class="form-control" required placeholder="Ananya Verma" />
+          </div>
+          <div class="form-group">
+            <label for="co-phone" class="form-label">Mobile Number *</label>
+            <input type="tel" id="co-phone" class="form-control" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="co-pin" class="form-label">PIN Code *</label>
+            <input type="text" id="co-pin" class="form-control" required maxlength="6" value="122002" />
+          </div>
+          <div class="form-group">
+            <label for="co-payment" class="form-label">Payment Method</label>
+            <select id="co-payment" class="form-control">
+              <option value="UPI / Online">UPI / Online</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="co-address" class="form-label">House / Flat &amp; Street Address *</label>
+          <input type="text" id="co-address" class="form-control" required placeholder="Flat 4B, Greenview Apartments, Sector 28" />
+        </div>
+
+        <div style="padding: 12px; border-radius: var(--radius-md); background-color: var(--slate-50); border: 1px solid var(--slate-200); margin-bottom: 14px; font-size: 0.88rem; display: flex; justify-content: space-between;">
+          <span>Order Total:</span>
+          <strong id="checkout-total-display">₹0</strong>
+        </div>
+
+        <button type="submit" class="btn btn-teal" style="width: 100%;">Place Order via gmshop.in</button>
+      </form>
+
+      <div class="success-box hidden" id="checkout-success-box">
+        <strong style="display: block; font-size: 1rem; margin-bottom: 4px; color: var(--teal-dark);">Order Preview</strong>
+        <p id="checkout-success-text" style="margin: 0 0 12px;"></p>
+        <button type="button" class="btn btn-primary" id="done-checkout-btn" style="width: 100%;">Continue Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       10. SHOPKEEPER REGISTRATION MODAL
+       ===================================================================== -->
+  <div class="overlay-backdrop hidden" id="seller-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="seller-modal-title">
+    <div class="modal-card tabular-nums">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+        <div>
+          <span class="section-eyebrow coral">Merchant Onboarding • gmshop.in</span>
+          <h2 id="seller-modal-title" style="margin: 6px 0 0; font-size: 1.3rem; font-weight: 900;">List Your Shop on GMSHOP</h2>
+        </div>
+        <button type="button" class="close-btn" id="close-seller-btn" aria-label="Close Shopkeeper Form">✕</button>
+      </div>
+
+      <form id="seller-form">
+        <div class="form-group">
+          <label for="sl-shop-name" class="form-label">Shop Name *</label>
+          <input type="text" id="sl-shop-name" class="form-control" required placeholder="Mehta Daily Mart" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="sl-owner-name" class="form-label">Owner Name *</label>
+            <input type="text" id="sl-owner-name" class="form-control" required placeholder="Suresh Mehta" />
+          </div>
+          <div class="form-group">
+            <label for="sl-phone" class="form-label">Mobile Number *</label>
+            <input type="tel" id="sl-phone" class="form-control" required pattern="[0-9]{10}" maxlength="10" placeholder="9811122233" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="sl-pin" class="form-label">Shop PIN Code *</label>
+            <input type="text" id="sl-pin" class="form-control" required maxlength="6" placeholder="122002" />
+          </div>
+          <div class="form-group">
+            <label for="sl-category" class="form-label">Primary Aisle *</label>
+            <select id="sl-category" class="form-control">
+              <option value="Groceries & Fresh">Groceries &amp; Fresh</option>
+              <option value="Daily Essentials">Daily Essentials</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Gifts & Home">Gifts &amp; Home</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-coral" style="width: 100%;">Submit Shop Application</button>
+      </form>
+
+      <div class="success-box hidden" id="seller-success-box">
+        <strong style="display: block; font-size: 1rem; margin-bottom: 4px; color: var(--coral-dark);">Shop Application Preview</strong>
+        <p id="seller-success-text" style="margin: 0 0 12px;"></p>
+        <button type="button" class="btn btn-primary" id="done-seller-btn" style="width: 100%;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       11. STANDALONE JAVASCRIPT (WRAPPED IN DOMContentLoaded + TRY/CATCH)
+       ===================================================================== -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      try {
+        var PIN_DATA = {
+          "122002": { city: "Gurugram (DLF Phase 2)", eta: "18 mins", shortEta: "18m", stores: 24, status: "Sample estimate" },
+          "110017": { city: "South Delhi (Malviya Nagar)", eta: "16 mins", shortEta: "16m", stores: 31, status: "Sample estimate" },
+          "560034": { city: "Bengaluru (Koramangala)", eta: "20 mins", shortEta: "20m", stores: 28, status: "Sample estimate" },
+          "400053": { city: "Mumbai (Andheri West)", eta: "22 mins", shortEta: "22m", stores: 35, status: "Sample estimate" }
+        };
+
+        var CATALOG_ITEMS = [
+          { id: "p1", name: "Farm Tomatoes & Spinach Pack", aisle: "Groceries & Fresh", merchant: "GreenLeaf Local Mart", price: 85, unit: "1 kg combo", emoji: "🥬" },
+          { id: "p2", name: "Chakki Whole Wheat Atta", aisle: "Groceries & Fresh", merchant: "Annapurna Grain Store", price: 240, unit: "5 kg bag", emoji: "🌾" },
+          { id: "p3", name: "Liquid Dish & Surface Cleaner", aisle: "Daily Essentials", merchant: "Shree Home Supplies", price: 145, unit: "750 ml", emoji: "🧴" },
+          { id: "p4", name: "Bath Tissue & Soft Wipes Pack", aisle: "Daily Essentials", merchant: "Shree Home Supplies", price: 190, unit: "Pack of 4", emoji: "🧻" },
+          { id: "p5", name: "65W Fast Wall Charger & Cable", aisle: "Electronics", merchant: "Metro Tech Counter", price: 899, unit: "1 unit", emoji: "🔌" },
+          { id: "p6", name: "Festive Scented Candle & Mug Set", aisle: "Gifts & Home", merchant: "Artisan Corner Shop", price: 549, unit: "Gift box", emoji: "🎁" }
+        ];
+
+        var activeCategory = "All Aisles";
+        var cart = {}; // { productId: quantity }
+        var currentPin = "122002";
+
+        function formatINR(num) {
+          var safeNum = Number(num) || 0;
+          return "₹" + safeNum.toLocaleString("en-IN");
+        }
+
+        function getCartTotals() {
+          var count = 0;
+          var subtotal = 0;
+          for (var i = 0; i < CATALOG_ITEMS.length; i++) {
+            var item = CATALOG_ITEMS[i];
+            var qty = cart[item.id] || 0;
+            if (qty > 0) {
+              count += qty;
+              subtotal += item.price * qty;
+            }
+          }
+          var deliveryFee = subtotal === 0 ? 0 : (subtotal >= 299 ? 0 : 25);
+          return {
+            count: count,
+            subtotal: subtotal,
+            deliveryFee: deliveryFee,
+            total: subtotal + deliveryFee
+          };
+        }
+
+        function updateCartBadgesAndInline() {
+          var totals = getCartTotals();
+          var headerCount = document.getElementById("header-cart-count");
+          var inlineSubtotal = document.getElementById("inline-cart-subtotal");
+          var inlineCount = document.getElementById("inline-cart-count");
+          var checkoutTotal = document.getElementById("checkout-total-display");
+
+          if (headerCount) headerCount.textContent = String(totals.count);
+          if (inlineSubtotal) inlineSubtotal.textContent = formatINR(totals.subtotal);
+          if (inlineCount) inlineCount.textContent = "(" + totals.count + ")";
+          if (checkoutTotal) checkoutTotal.textContent = formatINR(totals.total);
+        }
+
+        function renderProducts() {
+          var grid = document.getElementById("products-grid");
+          if (!grid) return;
+
+          var filtered = [];
+          for (var i = 0; i < CATALOG_ITEMS.length; i++) {
+            if (activeCategory === "All Aisles" || CATALOG_ITEMS[i].aisle === activeCategory) {
+              filtered.push(CATALOG_ITEMS[i]);
+            }
+          }
+
+          grid.innerHTML = "";
+          for (var j = 0; j < filtered.length; j++) {
+            var prod = filtered[j];
+            var qty = cart[prod.id] || 0;
+
+            var card = document.createElement("article");
+            card.className = "product-card";
+
+            var topDiv = document.createElement("div");
+            topDiv.className = "product-top";
+
+            var emojiBox = document.createElement("div");
+            emojiBox.className = "product-emoji";
+            emojiBox.setAttribute("aria-hidden", "true");
+            emojiBox.textContent = prod.emoji;
+
+            var tagSpan = document.createElement("span");
+            tagSpan.className = "product-aisle-tag";
+            tagSpan.textContent = prod.aisle;
+
+            topDiv.appendChild(emojiBox);
+            topDiv.appendChild(tagSpan);
+
+            var infoDiv = document.createElement("div");
+            var titleH3 = document.createElement("h3");
+            titleH3.className = "product-title";
+            titleH3.textContent = prod.name;
+
+            var merchantP = document.createElement("p");
+            merchantP.className = "product-merchant";
+            merchantP.textContent = prod.merchant + " • " + prod.unit;
+
+            infoDiv.appendChild(titleH3);
+            infoDiv.appendChild(merchantP);
+
+            var bottomDiv = document.createElement("div");
+            bottomDiv.className = "product-bottom";
+
+            var priceWrap = document.createElement("div");
+            var priceStrong = document.createElement("div");
+            priceStrong.className = "product-price";
+            priceStrong.textContent = formatINR(prod.price);
+            priceWrap.appendChild(priceStrong);
+
+            var actionWrap = document.createElement("div");
+            if (qty === 0) {
+              var addBtn = document.createElement("button");
+              addBtn.type = "button";
+              addBtn.className = "btn btn-teal";
+              addBtn.style.padding = "8px 14px";
+              addBtn.style.minHeight = "38px";
+              addBtn.style.fontSize = "0.82rem";
+              addBtn.textContent = "+ Add";
+              addBtn.setAttribute("data-add-id", prod.id);
+              actionWrap.appendChild(addBtn);
+            } else {
+              var stepper = document.createElement("div");
+              stepper.className = "qty-stepper";
+
+              var decBtn = document.createElement("button");
+              decBtn.type = "button";
+              decBtn.className = "qty-btn";
+              decBtn.setAttribute("aria-label", "Decrease quantity of " + prod.name);
+              decBtn.setAttribute("data-dec-id", prod.id);
+              decBtn.textContent = "−";
+
+              var qtySpan = document.createElement("span");
+              qtySpan.className = "qty-val";
+              qtySpan.textContent = String(qty);
+
+              var incBtn = document.createElement("button");
+              incBtn.type = "button";
+              incBtn.className = "qty-btn";
+              incBtn.setAttribute("aria-label", "Increase quantity of " + prod.name);
+              incBtn.setAttribute("data-inc-id", prod.id);
+              incBtn.textContent = "+";
+
+              stepper.appendChild(decBtn);
+              stepper.appendChild(qtySpan);
+              stepper.appendChild(incBtn);
+              actionWrap.appendChild(stepper);
+            }
+
+            bottomDiv.appendChild(priceWrap);
+            bottomDiv.appendChild(actionWrap);
+
+            card.appendChild(topDiv);
+            card.appendChild(infoDiv);
+            card.appendChild(bottomDiv);
+            grid.appendChild(card);
+          }
+        }
+
+        function changeQuantity(productId, delta) {
+          var currentQty = cart[productId] || 0;
+          var nextQty = currentQty + delta;
+          if (nextQty <= 0) {
+            delete cart[productId];
+          } else {
+            cart[productId] = nextQty;
+          }
+          renderProducts();
+          renderCartDrawer();
+          updateCartBadgesAndInline();
+        }
+
+        function renderCartDrawer() {
+          var container = document.getElementById("cart-items-container");
+          var subEl = document.getElementById("drawer-subtotal-val");
+          var delEl = document.getElementById("drawer-delivery-val");
+          var totEl = document.getElementById("drawer-total-val");
+          if (!container) return;
+
+          container.innerHTML = "";
+          var hasItems = false;
+
+          for (var i = 0; i < CATALOG_ITEMS.length; i++) {
+            var item = CATALOG_ITEMS[i];
+            var qty = cart[item.id] || 0;
+            if (qty > 0) {
+              hasItems = true;
+              var row = document.createElement("div");
+              row.className = "cart-item-row";
+
+              var left = document.createElement("div");
+              var title = document.createElement("div");
+              title.style.fontWeight = "800";
+              title.style.fontSize = "0.9rem";
+              title.textContent = item.emoji + " " + item.name;
+
+              var sub = document.createElement("div");
+              sub.style.fontSize = "0.76rem";
+              sub.style.color = "var(--slate-500)";
+              sub.textContent = formatINR(item.price) + " each • Line: " + formatINR(item.price * qty);
+
+              left.appendChild(title);
+              left.appendChild(sub);
+
+              var stepper = document.createElement("div");
+              stepper.className = "qty-stepper";
+
+              var dec = document.createElement("button");
+              dec.type = "button";
+              dec.className = "qty-btn";
+              dec.textContent = "−";
+              dec.setAttribute("data-dec-id", item.id);
+
+              var qText = document.createElement("span");
+              qText.className = "qty-val";
+              qText.textContent = String(qty);
+
+              var inc = document.createElement("button");
+              inc.type = "button";
+              inc.className = "qty-btn";
+              inc.textContent = "+";
+              inc.setAttribute("data-inc-id", item.id);
+
+              stepper.appendChild(dec);
+              stepper.appendChild(qText);
+              stepper.appendChild(inc);
+
+              row.appendChild(left);
+              row.appendChild(stepper);
+              container.appendChild(row);
+            }
+          }
+
+          if (!hasItems) {
+            var emptyBox = document.createElement("div");
+            emptyBox.style.textAlign = "center";
+            emptyBox.style.padding = "32px 12px";
+            emptyBox.style.color = "var(--slate-500)";
+            emptyBox.innerHTML = "<p style='font-weight:800; color:var(--navy); margin:0 0 6px;'>Your basket is empty</p><p style='margin:0; font-size:0.84rem;'>Add items from Local Aisles to calculate your subtotal.</p>";
+            container.appendChild(emptyBox);
+          }
+
+          var totals = getCartTotals();
+          if (subEl) subEl.textContent = formatINR(totals.subtotal);
+          if (delEl) delEl.textContent = totals.deliveryFee === 0 && totals.subtotal > 0 ? "FREE" : formatINR(totals.deliveryFee);
+          if (totEl) totEl.textContent = formatINR(totals.total);
+        }
+
+        function setCategory(catName, shouldScroll) {
+          activeCategory = catName;
+          var tabs = document.querySelectorAll(".cat-tab");
+          for (var i = 0; i < tabs.length; i++) {
+            var t = tabs[i];
+            if (t.getAttribute("data-category") === catName) {
+              t.classList.add("active");
+            } else {
+              t.classList.remove("active");
+            }
+          }
+          renderProducts();
+          if (shouldScroll) {
+            var sec = document.getElementById("catalog-section");
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+
+        function applyPinLookup(rawPin) {
+          var digitsOnly = String(rawPin || "").replace(/[^0-9]/g, "").slice(0, 6);
+          var pinInput = document.getElementById("pin-input");
+          if (pinInput) pinInput.value = digitsOnly;
+
+          if (digitsOnly.length < 6) {
+            var st = document.getElementById("pin-status-label");
+            var sum = document.getElementById("pin-summary-text");
+            if (st) st.textContent = "Enter a 6-digit PIN code";
+            if (sum) sum.textContent = "Please type a valid 6-digit Indian PIN code to check local store dispatch on gmshop.in.";
+            return;
+          }
+
+          currentPin = digitsOnly;
+          var info = PIN_DATA[digitsOnly] || {
+            city: "Local Zone (" + digitsOnly + ")",
+            eta: "19 mins",
+            shortEta: "19m",
+            stores: 18,
+            status: "Sample estimate"
+          };
+
+          var statusEl = document.getElementById("pin-status-label");
+          var etaValEl = document.getElementById("pin-eta-value");
+          var summaryEl = document.getElementById("pin-summary-text");
+          var headerEtaEl = document.getElementById("header-eta-text");
+          var coPinEl = document.getElementById("co-pin");
+
+          if (statusEl) statusEl.textContent = info.status;
+          if (etaValEl) etaValEl.textContent = info.eta;
+          if (summaryEl) {
+            summaryEl.innerHTML = "Example data: <strong>" + info.stores + " stores</strong> in <strong>" + info.city + "</strong> with a sample dispatch estimate.";
+          }
+          if (headerEtaEl) headerEtaEl.textContent = "Sample " + info.shortEta + " ETA • " + digitsOnly;
+          if (coPinEl && !coPinEl.value) coPinEl.value = digitsOnly;
+        }
+
+        function setWalkthroughStep(stepNum) {
+          var targetStep = String(stepNum);
+          var buttons = document.querySelectorAll(".step-card-btn");
+          for (var i = 0; i < buttons.length; i++) {
+            var btn = buttons[i];
+            if (btn.getAttribute("data-step") === targetStep) {
+              btn.classList.add("active");
+            } else {
+              btn.classList.remove("active");
+            }
+          }
+
+          var s1 = document.getElementById("phone-step-1");
+          var s2 = document.getElementById("phone-step-2");
+          var s3 = document.getElementById("phone-step-3");
+          if (s1) s1.classList.toggle("hidden", targetStep !== "1");
+          if (s2) s2.classList.toggle("hidden", targetStep !== "2");
+          if (s3) s3.classList.toggle("hidden", targetStep !== "3");
+        }
+
+        function setComparisonMode(mode) {
+          var localBtn = document.getElementById("compare-tab-local");
+          var wareBtn = document.getElementById("compare-tab-warehouse");
+          var badge = document.getElementById("compare-badge");
+          var title = document.getElementById("compare-title");
+          var desc = document.getElementById("compare-desc");
+          var gmVal = document.getElementById("gmshop-metric-val");
+          var gmSub = document.getElementById("gmshop-metric-sub");
+          var otVal = document.getElementById("other-metric-val");
+          var otSub = document.getElementById("other-metric-sub");
+
+          if (mode === "warehouse") {
+            if (wareBtn) wareBtn.className = "toggle-btn active-coral";
+            if (localBtn) localBtn.className = "toggle-btn";
+            if (badge) {
+              badge.textContent = "Illustrative Comparison";
+              badge.className = "section-eyebrow coral";
+            }
+            if (title) title.textContent = "Example Local and Warehouse Routes";
+            if (desc) desc.textContent = "The figures below are sample illustrations. GMSHOP service routes and delivery times are not confirmed.";
+            if (gmVal) gmVal.textContent = "Example Local Route";
+            if (gmSub) gmSub.textContent = "Illustrative only; no delivery estimate is confirmed.";
+            if (otVal) otVal.textContent = "Example Long-Haul Route";
+            if (otSub) otSub.textContent = "Illustrative comparison only.";
+          } else {
+            if (localBtn) localBtn.className = "toggle-btn active-teal";
+            if (wareBtn) wareBtn.className = "toggle-btn";
+            if (badge) {
+              badge.textContent = "Illustrative Comparison";
+              badge.className = "section-eyebrow";
+            }
+            if (title) title.textContent = "A Local-Shopping Experience, Designed for Your Neighborhood";
+            if (desc) desc.textContent = "GMSHOP is designed around nearby merchants. Service areas, delivery routes and timings will be confirmed before launch.";
+            if (gmVal) gmVal.textContent = "Sample 12–25 Mins";
+            if (gmSub) gmSub.textContent = "Illustrative example only; no delivery estimate is confirmed.";
+            if (otVal) otVal.textContent = "Sample 1–3 Days";
+            if (otSub) otSub.textContent = "Illustrative comparison only.";
+          }
+        }
+
+        function openCartDrawer() {
+          renderCartDrawer();
+          var backdrop = document.getElementById("cart-drawer-backdrop");
+          if (backdrop) backdrop.classList.remove("hidden");
+        }
+
+        function closeCartDrawer() {
+          var backdrop = document.getElementById("cart-drawer-backdrop");
+          if (backdrop) backdrop.classList.add("hidden");
+        }
+
+        function openCheckoutModal() {
+          var totals = getCartTotals();
+          if (totals.count === 0) {
+            var catSec = document.getElementById("catalog-section");
+            if (catSec) catSec.scrollIntoView({ behavior: "smooth" });
+            return;
+          }
+          closeCartDrawer();
+          var form = document.getElementById("checkout-form");
+          var succ = document.getElementById("checkout-success-box");
+          var coPin = document.getElementById("co-pin");
+          if (form) form.classList.remove("hidden");
+          if (succ) succ.classList.add("hidden");
+          if (coPin) coPin.value = currentPin;
+          updateCartBadgesAndInline();
+
+          var modal = document.getElementById("checkout-modal-backdrop");
+          if (modal) modal.classList.remove("hidden");
+        }
+
+        function closeCheckoutModal() {
+          var modal = document.getElementById("checkout-modal-backdrop");
+          if (modal) modal.classList.add("hidden");
+        }
+
+        function openSellerModal() {
+          var form = document.getElementById("seller-form");
+          var succ = document.getElementById("seller-success-box");
+          var slPin = document.getElementById("sl-pin");
+          if (form) form.classList.remove("hidden");
+          if (succ) succ.classList.add("hidden");
+          if (slPin && !slPin.value) slPin.value = currentPin;
+
+          var modal = document.getElementById("seller-modal-backdrop");
+          if (modal) modal.classList.remove("hidden");
+        }
+
+        function closeSellerModal() {
+          var modal = document.getElementById("seller-modal-backdrop");
+          if (modal) modal.classList.add("hidden");
+        }
+
+        // Event bindings
+        var mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        var mobileDrawer = document.getElementById("mobile-nav-drawer");
+        if (mobileMenuBtn && mobileDrawer) {
+          mobileMenuBtn.addEventListener("click", function () {
+            var isHidden = mobileDrawer.classList.toggle("hidden");
+            mobileMenuBtn.setAttribute("aria-expanded", String(!isHidden));
+          });
+        }
+
+        var mobileLinks = document.querySelectorAll(".mobile-nav-link");
+        for (var m = 0; m < mobileLinks.length; m++) {
+          mobileLinks[m].addEventListener("click", function () {
+            if (mobileDrawer) {
+              mobileDrawer.classList.add("hidden");
+              if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+            }
+          });
+        }
+
+        var pinForm = document.getElementById("pin-checker-form");
+        if (pinForm) {
+          pinForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var inp = document.getElementById("pin-input");
+            applyPinLookup(inp ? inp.value : "");
+          });
+        }
+
+        var pinInputEl = document.getElementById("pin-input");
+        if (pinInputEl) {
+          pinInputEl.addEventListener("input", function () {
+            var cleaned = pinInputEl.value.replace(/[^0-9]/g, "").slice(0, 6);
+            pinInputEl.value = cleaned;
+            if (cleaned.length === 6) {
+              applyPinLookup(cleaned);
+            }
+          });
+        }
+
+        var sampleChips = document.querySelectorAll(".sample-pin-chip");
+        for (var s = 0; s < sampleChips.length; s++) {
+          sampleChips[s].addEventListener("click", function () {
+            var p = this.getAttribute("data-pin") || "122002";
+            applyPinLookup(p);
+          });
+        }
+
+        var catTabs = document.querySelectorAll(".cat-tab");
+        for (var c = 0; c < catTabs.length; c++) {
+          catTabs[c].addEventListener("click", function () {
+            setCategory(this.getAttribute("data-category") || "All Aisles", false);
+          });
+        }
+
+        var heroJumps = document.querySelectorAll(".hero-cat-jump");
+        for (var hj = 0; hj < heroJumps.length; hj++) {
+          heroJumps[hj].addEventListener("click", function () {
+            setCategory(this.getAttribute("data-cat") || "All Aisles", true);
+          });
+        }
+
+        document.addEventListener("click", function (e) {
+          var target = e.target;
+          if (!target) return;
+          var addId = target.getAttribute("data-add-id");
+          var incId = target.getAttribute("data-inc-id");
+          var decId = target.getAttribute("data-dec-id");
+          if (addId) changeQuantity(addId, 1);
+          else if (incId) changeQuantity(incId, 1);
+          else if (decId) changeQuantity(decId, -1);
+        });
+
+        var stepButtons = document.querySelectorAll(".step-card-btn");
+        for (var sb = 0; sb < stepButtons.length; sb++) {
+          stepButtons[sb].addEventListener("click", function () {
+            setWalkthroughStep(this.getAttribute("data-step") || "1");
+          });
+        }
+
+        var pNext1 = document.getElementById("phone-next-1");
+        var pNext2 = document.getElementById("phone-next-2");
+        var pCart3 = document.getElementById("phone-open-cart-3");
+        if (pNext1) pNext1.addEventListener("click", function () { setWalkthroughStep(2); });
+        if (pNext2) pNext2.addEventListener("click", function () { setWalkthroughStep(3); });
+        if (pCart3) pCart3.addEventListener("click", function () { openCartDrawer(); });
+
+        var compLocal = document.getElementById("compare-tab-local");
+        var compWare = document.getElementById("compare-tab-warehouse");
+        if (compLocal) compLocal.addEventListener("click", function () { setComparisonMode("local"); });
+        if (compWare) compWare.addEventListener("click", function () { setComparisonMode("warehouse"); });
+
+        var openCartIds = ["open-cart-btn", "inline-open-cart-btn", "mobile-open-cart-btn", "footer-cart-btn"];
+        for (var oc = 0; oc < openCartIds.length; oc++) {
+          var elCart = document.getElementById(openCartIds[oc]);
+          if (elCart) elCart.addEventListener("click", openCartDrawer);
+        }
+
+        var closeCartBtn = document.getElementById("close-cart-btn");
+        var cartBackdrop = document.getElementById("cart-drawer-backdrop");
+        if (closeCartBtn) closeCartBtn.addEventListener("click", closeCartDrawer);
+        if (cartBackdrop) {
+          cartBackdrop.addEventListener("click", function (e) {
+            if (e.target === cartBackdrop) closeCartDrawer();
+          });
+        }
+
+        var proceedBtn = document.getElementById("proceed-checkout-btn");
+        if (proceedBtn) proceedBtn.addEventListener("click", openCheckoutModal);
+
+        var closeCoBtn = document.getElementById("close-checkout-btn");
+        var coBackdrop = document.getElementById("checkout-modal-backdrop");
+        var doneCoBtn = document.getElementById("done-checkout-btn");
+        if (closeCoBtn) closeCoBtn.addEventListener("click", closeCheckoutModal);
+        if (doneCoBtn) doneCoBtn.addEventListener("click", closeCheckoutModal);
+        if (coBackdrop) {
+          coBackdrop.addEventListener("click", function (e) {
+            if (e.target === coBackdrop) closeCheckoutModal();
+          });
+        }
+
+        var checkoutForm = document.getElementById("checkout-form");
+        if (checkoutForm) {
+          checkoutForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var totals = getCartTotals();
+            var nameVal = document.getElementById("co-name").value.trim();
+            var pinVal = document.getElementById("co-pin").value.trim() || currentPin;
+            var payVal = document.getElementById("co-payment").value;
+
+            var succBox = document.getElementById("checkout-success-box");
+            var succText = document.getElementById("checkout-success-text");
+            if (succText) {
+              succText.textContent = "Thank you, " + nameVal + ". This " + formatINR(totals.total) + " order preview for PIN " + pinVal + " (" + payVal + ") has not been submitted. Contact support@gmshop.in to place an order.";
+            }
+            checkoutForm.classList.add("hidden");
+            if (succBox) succBox.classList.remove("hidden");
+
+            cart = {};
+            renderProducts();
+            renderCartDrawer();
+            updateCartBadgesAndInline();
+          });
+        }
+
+        var openSellerIds = ["header-seller-btn", "hero-list-shop-btn", "banner-register-btn", "footer-seller-btn"];
+        for (var os = 0; os < openSellerIds.length; os++) {
+          var elSell = document.getElementById(openSellerIds[os]);
+          if (elSell) elSell.addEventListener("click", openSellerModal);
+        }
+
+        var closeSlBtn = document.getElementById("close-seller-btn");
+        var slBackdrop = document.getElementById("seller-modal-backdrop");
+        var doneSlBtn = document.getElementById("done-seller-btn");
+        if (closeSlBtn) closeSlBtn.addEventListener("click", closeSellerModal);
+        if (doneSlBtn) doneSlBtn.addEventListener("click", closeSellerModal);
+        if (slBackdrop) {
+          slBackdrop.addEventListener("click", function (e) {
+            if (e.target === slBackdrop) closeSellerModal();
+          });
+        }
+
+        var sellerForm = document.getElementById("seller-form");
+        if (sellerForm) {
+          sellerForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            var shopName = document.getElementById("sl-shop-name").value.trim();
+            var ownerName = document.getElementById("sl-owner-name").value.trim();
+            var pinCode = document.getElementById("sl-pin").value.trim();
+            var aisleName = document.getElementById("sl-category").value;
+
+            var slSucc = document.getElementById("seller-success-box");
+            var slText = document.getElementById("seller-success-text");
+            if (slText) {
+              slText.textContent = shopName + " (" + aisleName + ", PIN " + pinCode + ") has not been submitted. Contact support@gmshop.in about merchant onboarding.";
+            }
+            sellerForm.classList.add("hidden");
+            if (slSucc) slSucc.classList.remove("hidden");
+            sellerForm.reset();
+          });
+        }
+
+        // Initial render
+        applyPinLookup(currentPin);
+        renderProducts();
+        renderCartDrawer();
+        updateCartBadgesAndInline();
+      } catch (err) {
+        if (window.console && console.error) {
+          console.error("GMSHOP initialization error:", err);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
