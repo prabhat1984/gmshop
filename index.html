@@ -1,957 +1,2004 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GMSHOP — Local Product Catalog</title>
-  <meta name="description" content="Explore GMSHOP products, learn the planned customer app journey and discover local retailers.">
-  <link rel="icon" type="image/jpeg" href="assets/gmshop-logo.jpeg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
-  <link href="css/launch-countdown.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMSHOP — Hyperlocal Shopping, Partner & Delivery Ecosystem</title>
+  <meta name="description" content="Download GMSHOP mobile apps for Customers, Shopkeepers, and Delivery Partners. Launching 1 January 2027. Register your local store or raise a support complaint." />
   <style>
-    .home-banner-slide {
+    :root {
+      --bg-page: #f4f7f7;
+      --bg-white: #ffffff;
+      --teal-dark: #0d2b2e;
+      --teal-mid: #145c53;
+      --teal-light: #1e7a6d;
+      --teal-soft: #e6f2f0;
+      --orange: #d97724;
+      --orange-soft: #fff3e8;
+      --text-main: #102426;
+      --text-muted: #526769;
+      --border: #dce5e5;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 12px 28px rgba(13, 43, 46, 0.08);
+      --shadow-strong: 0 18px 38px rgba(13, 43, 46, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
       display: flex;
-      min-height: 520px;
       align-items: center;
-      padding: 48px 0 68px;
-      color: #fff;
+      justify-content: space-between;
+      height: 64px;
+      gap: 10px;
     }
 
-    .home-banner-app {
-      background: linear-gradient(120deg, #0f766e, #0d9488 55%, #f97316);
-    }
-
-    .home-banner-retailer {
-      background: linear-gradient(120deg, #0f172a, #164e63 55%, #0f766e);
-    }
-
-    .home-banner-local {
-      height: 520px;
-      overflow: hidden;
-      background: #0f766e;
-    }
-
-    .home-banner-copy {
-      max-width: 580px;
-    }
-
-    .home-banner-kicker {
+    .brand {
       display: inline-flex;
       align-items: center;
-      border: 1px solid rgba(255, 255, 255, .45);
-      border-radius: 999px;
-      padding: .5rem .85rem;
-      background: rgba(15, 23, 42, .16);
-      font-size: .75rem;
-      font-weight: 800;
-      letter-spacing: .11em;
-    }
-
-    .home-banner-copy h1 {
-      margin-top: 1rem;
+      gap: 10px;
       font-weight: 900;
-      letter-spacing: -.04em;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--teal-dark);
     }
 
-    .home-banner-copy p {
-      color: rgba(255, 255, 255, .88);
-    }
-
-    .home-banner-app-steps,
-    .home-banner-retailer-steps {
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-mid), var(--orange));
+      color: #fff;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: .75rem;
-    }
-
-    .home-banner-retailer-steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .home-banner-mini-step {
-      min-height: 142px;
-      padding: 1rem;
-      border: 1px solid rgba(255, 255, 255, .35);
-      border-radius: 1rem;
-      background: rgba(255, 255, 255, .14);
-      backdrop-filter: blur(8px);
-    }
-
-    .home-banner-mini-step i {
-      display: block;
-      margin-bottom: .75rem;
-      color: #fde68a;
-      font-size: 1.55rem;
-    }
-
-    .home-banner-mini-step strong {
-      display: block;
-      font-size: .96rem;
-    }
-
-    .home-banner-mini-step span {
-      display: block;
-      margin-top: .25rem;
-      color: rgba(255, 255, 255, .8);
-      font-size: .78rem;
-    }
-
-    .home-banner-art {
-      position: relative;
-      padding: 1.4rem;
-      border: 1px solid rgba(255, 255, 255, .35);
-      border-radius: 1.4rem;
-      background: rgba(255, 255, 255, .12);
-      box-shadow: 0 22px 50px rgba(15, 23, 42, .2);
-    }
-
-    .home-banner-art-window {
-      padding: 1.2rem;
-      border-radius: 1rem;
-      background: #fff;
-      color: #0f172a;
-    }
-
-    .home-banner-art-window h2 {
-      font-size: 1.2rem;
+      place-items: center;
+      font-size: 16px;
       font-weight: 800;
     }
 
-    .home-banner-art-products {
-      display: flex;
-      gap: .6rem;
-      margin-top: 1rem;
-    }
-
-    .home-banner-art-products span {
-      display: grid;
-      width: 54px;
-      height: 48px;
-      place-items: center;
-      border-radius: .75rem;
-      background: #f0fdfa;
-      color: #0f766e;
-      font-size: 1.4rem;
-    }
-
-    .home-banner-image {
+    .brand-logo {
       display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
+      width: 112px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 8px;
     }
 
-    .home-banner-image-wrap {
-      width: 100%;
-      height: 100%;
-    }
-
-    .home-banner-carousel .carousel-indicators {
-      margin-bottom: .75rem;
-    }
-
-    .home-banner-carousel .carousel-indicators [data-bs-target] {
-      width: 10px;
-      height: 10px;
-      border: 0;
-      border-radius: 50%;
-    }
-
-    .home-banner-carousel .carousel-control-prev,
-    .home-banner-carousel .carousel-control-next {
-      width: 5%;
-    }
-
-    .home-customer-journey {
-      background: #f1f5f9;
-    }
-
-    .home-app-cta {
-      overflow: hidden;
-      border-radius: 1.5rem;
-      background: linear-gradient(115deg, #0f172a, #164e63 60%, #0f766e);
-      color: #fff;
-    }
-
-    .home-app-cta p {
-      max-width: 700px;
-      color: rgba(255, 255, 255, .82);
-    }
-
-    .catalog-toolbar {
-      display: grid;
-      grid-template-columns: minmax(220px, 360px) 1fr;
-      gap: 16px;
+    .nav-links {
+      display: flex;
       align-items: center;
-    }
-
-    .category-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .category-filter {
-      border: 1px solid #dbe2ea;
-      border-radius: 999px;
-      padding: 7px 13px;
-      background: #fff;
-      color: #334155;
-      font-size: .88rem;
+      gap: 20px;
+      font-size: 14px;
       font-weight: 600;
+      color: var(--text-muted);
     }
 
-    .category-filter.active,
-    .category-filter:hover {
-      border-color: #0f766e;
-      background: #f0fdfa;
-      color: #115e59;
+    .nav-links a:hover {
+      color: var(--teal-mid);
     }
 
-    .catalog-item-actions {
+    .nav-right {
       display: flex;
+      align-items: center;
       gap: 8px;
-      margin-top: auto;
-      padding-top: 12px;
     }
 
-    .catalog-item-actions .btn {
-      flex: 1;
+    .nav-timer-btn {
+      background: var(--orange-soft);
+      color: var(--orange);
+      border: 1px solid rgba(217, 119, 36, 0.35);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
       white-space: nowrap;
     }
 
-    .product-description {
-      color: #475569;
-      font-size: .94rem;
+    .nav-cta {
+      background: var(--teal-dark);
+      color: #ffffff !important;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
-    .app-qr-box {
+    /* Hero Slider */
+    .hero {
+      padding: 28px 0 24px;
+    }
+
+    .slider-wrapper {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-strong);
+      background: var(--teal-dark);
+    }
+
+    .slides-track {
+      display: flex;
+      transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 44px 32px 54px;
+      color: #ffffff;
       display: grid;
-      min-height: 232px;
-      place-items: center;
-      margin: 16px auto;
-      padding: 12px;
-      width: 232px;
-      max-width: 100%;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      background: #fff;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 28px;
+      align-items: center;
     }
 
-    .app-qr-box img,
-    .app-qr-box canvas {
+    .slide-1 {
+      background: linear-gradient(135deg, #0d2b2e 0%, #145c53 60%, #d97724 100%);
+    }
+
+    .slide-2 {
+      background: linear-gradient(135deg, #113a3d 0%, #1b6d60 55%, #c9691c 100%);
+    }
+
+    .slide-3 {
+      background: linear-gradient(135deg, #0b2528 0%, #14534b 65%, #278072 100%);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .slide h1,
+    .slide h2 {
+      font-size: 34px;
+      line-height: 1.18;
+      font-weight: 800;
+      margin: 0 0 12px;
+      color: #ffffff;
+    }
+
+    .slide p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0 0 22px;
+      max-width: 570px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-info-box {
+      background: rgba(13, 43, 46, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 13.5px;
+    }
+
+    .hero-info-box strong {
       display: block;
-      max-width: 100%;
-      height: auto;
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: #ffd4a3;
     }
 
-    .home-benefit-card,
-    .home-step-card {
-      height: 100%;
-      padding: 1.5rem;
-      border: 1px solid #e2e8f0;
-      border-radius: 1rem;
-      background: #fff;
-      box-shadow: 0 5px 18px rgba(15, 23, 42, .04);
+    .hero-info-box ul {
+      margin: 0;
+      padding-left: 18px;
+      color: rgba(255, 255, 255, 0.92);
     }
 
-    .home-benefit-icon {
-      display: grid;
-      width: 52px;
-      height: 52px;
-      margin-bottom: 1rem;
-      place-items: center;
-      border-radius: 15px;
-      background: #fff7ed;
-      color: #ea580c;
-      font-size: 1.45rem;
+    .hero-info-box li {
+      margin-bottom: 6px;
     }
 
-    .home-benefit-icon.teal {
-      background: #f0fdfa;
-      color: #0f766e;
-    }
-
-    .home-benefit-icon.blue {
-      background: #eff6ff;
-      color: #2563eb;
-    }
-
-    .home-step-number {
-      display: inline-grid;
-      width: 40px;
-      height: 40px;
-      margin-bottom: 1rem;
-      place-items: center;
+    /* Slider Controls */
+    .slider-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background: #0f766e;
-      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(13, 43, 46, 0.65);
+      color: #ffffff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 5;
+      transition: background 0.2s ease;
+    }
+
+    .slider-arrow:hover {
+      background: rgba(13, 43, 46, 0.9);
+    }
+
+    .slider-prev {
+      left: 12px;
+    }
+
+    .slider-next {
+      right: 12px;
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 8px;
+      z-index: 5;
+    }
+
+    .slider-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.42);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .slider-dot.active {
+      width: 26px;
+      background: #ffffff;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--teal-dark);
+    }
+
+    .btn-white:hover {
+      background: #f0f6f6;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.13);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-primary {
+      background: var(--teal-mid);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-orange {
+      background: var(--orange);
+      color: #ffffff;
+    }
+
+    .btn-orange:hover {
+      background: #bf6419;
+    }
+
+    /* Launch Countdown Popup Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 25, 28, 0.76);
+      backdrop-filter: blur(6px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .modal-top {
+      background: linear-gradient(145deg, #0d2b2e 0%, #145c53 60%, #d97724 100%);
+      padding: 28px 22px 24px;
+      color: #ffffff;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(13, 43, 46, 0.55);
+      color: #ffffff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-pill {
+      display: inline-block;
+      background: #ffffff;
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .modal-top h3 {
+      margin: 0 0 6px;
+      font-size: 24px;
       font-weight: 800;
     }
 
-    .home-retailer-cta {
-      overflow: hidden;
-      border-radius: 1.5rem;
-      background: linear-gradient(115deg, #0f766e, #0d9488 58%, #f97316);
+    .modal-top p {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .time-box {
+      background: rgba(13, 43, 46, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 12px 6px;
+    }
+
+    .time-val {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: #ffd4a3;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 4px;
+    }
+
+    .modal-body {
+      padding: 22px;
+    }
+
+    .modal-body p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .notify-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .notify-row input {
+      flex: 1;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 14px;
+    }
+
+    .notify-msg {
+      display: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teal-mid);
+      background: var(--teal-soft);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-skip {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 32px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin: 0 0 10px;
+    }
+
+    .section-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* 3-App Cards Grid */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .app-card {
+      border-radius: var(--radius-lg);
+      padding: 26px 22px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-customer {
+      background: linear-gradient(150deg, #0d2b2e 0%, #145c53 100%);
+    }
+
+    .card-shopkeeper {
+      background: linear-gradient(150deg, #12564f 0%, #1d7567 52%, #d97724 100%);
+    }
+
+    .card-delivery {
+      background: linear-gradient(150deg, #0f383c 0%, #176259 75%, #2a8576 100%);
+    }
+
+    .role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .app-card h3 {
+      font-size: 23px;
+      font-weight: 800;
+      margin: 0 0 10px;
+    }
+
+    .app-card p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0 0 16px;
+    }
+
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.93);
+      margin-bottom: 8px;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      color: #ffd4a3;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-note {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Tabbed How It Works */
+    .tabs-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-white);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      color: #ffffff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--teal-mid);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 15px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+    }
+
+    .step-card h4 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--teal-dark);
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Partner Onboarding Split */
+    .partner-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .partner-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .partner-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .badge-teal {
+      background: var(--teal-soft);
+      color: var(--teal-mid);
+    }
+
+    .badge-orange {
+      background: var(--orange-soft);
+      color: var(--orange);
+    }
+
+    .partner-box h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: var(--teal-dark);
+    }
+
+    .partner-box p {
+      margin: 0 0 16px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .doc-list {
+      background: var(--bg-page);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13.5px;
+    }
+
+    .doc-list strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--teal-dark);
+    }
+
+    .doc-list ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    /* Complaint & Support Section */
+    .support-wrap {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 26px;
+      box-shadow: var(--shadow-card);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: #ffffff;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal-mid);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .ticket-alert {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-soft);
+      border: 1px solid #b6dbd4;
+      color: var(--teal-dark);
+      font-size: 14px;
+    }
+
+    .support-side {
+      background: linear-gradient(155deg, var(--teal-dark), var(--teal-mid));
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .support-side h4 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .support-side p {
+      margin: 0;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .contact-item {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      margin-bottom: 10px;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ffd4a3;
+      font-weight: 700;
+    }
+
+    /* Product catalog */
+    .catalog-toolbar {
+      display: grid;
+      grid-template-columns: minmax(220px, 360px) 1fr;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .catalog-search {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 12px 16px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .catalog-search:focus {
+      border-color: var(--teal-mid);
+      box-shadow: 0 0 0 3px rgba(20, 92, 83, 0.12);
+    }
+
+    .catalog-filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .catalog-filter {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--text-muted);
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .catalog-filter.active {
+      border-color: var(--teal-mid);
+      background: var(--teal-mid);
       color: #fff;
     }
 
-    .home-retailer-cta p {
-      max-width: 680px;
-      color: rgba(255, 255, 255, .88);
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .retailer-modal-note {
-      font-size: .82rem;
-      color: #64748b;
+    .catalog-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
     }
 
-    @media (max-width: 767.98px) {
-      .home-banner-slide {
-        min-height: 520px;
-        padding: 40px 0 64px;
-      }
+    .catalog-icon {
+      display: grid;
+      height: 150px;
+      place-items: center;
+      background: var(--teal-soft);
+      font-size: 54px;
+    }
 
-      .home-banner-local {
-        height: auto;
-        aspect-ratio: 16 / 9;
-      }
+    .catalog-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 16px;
+    }
 
-      .home-banner-app-steps {
+    .catalog-category {
+      color: var(--teal-mid);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .catalog-card h3 {
+      margin: 6px 0 4px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+
+    .catalog-store,
+    .catalog-unit {
+      color: var(--text-muted);
+      font-size: 12.5px;
+    }
+
+    .catalog-price {
+      margin: 12px 0;
+      color: var(--orange);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .catalog-card .btn-outline {
+      margin-top: auto;
+      border: 1px solid var(--teal-mid);
+      color: var(--teal-mid);
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .catalog-empty {
+      grid-column: 1 / -1;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      padding: 28px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--teal-dark);
+      cursor: pointer;
+    }
+
+    details p {
+      margin: 10px 0 0;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      background: #0b191e;
+      color: #c7d4d6;
+      padding: 44px 0 28px;
+      margin-top: 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      color: var(--teal-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    footer h5 {
+      color: #ffffff;
+      font-size: 15px;
+      margin: 0 0 12px;
+    }
+
+    footer ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 14px;
+    }
+
+    footer li {
+      margin-bottom: 8px;
+    }
+
+    footer a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      padding-top: 20px;
+      font-size: 13px;
+      color: #8fa3a6;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .slide,
+      .apps-grid,
+      .tab-panel.active,
+      .partner-grid,
+      .support-wrap,
+      .footer-grid {
         grid-template-columns: 1fr;
       }
 
-      .home-banner-retailer-steps {
+      .catalog-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .home-banner-mini-step {
-        min-height: 112px;
-        padding: .8rem;
-      }
-
-      .home-banner-copy h1 {
-        font-size: 2.35rem;
-      }
-
-      .home-banner-image-wrap {
-        height: 100%;
       }
 
       .catalog-toolbar {
         grid-template-columns: 1fr;
       }
 
-      .catalog-item-actions {
-        flex-direction: column;
+      .catalog-filters {
+        justify-content: flex-start;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .slide {
+        padding: 32px 22px 48px;
+      }
+
+      .slide h1,
+      .slide h2 {
+        font-size: 26px;
+      }
+
+      .slider-arrow {
+        display: none;
       }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .home-banner-carousel .carousel-item {
-        transition: none;
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-logo {
+        width: 96px;
+        height: 42px;
+      }
+
+      .notify-row {
+        flex-direction: column;
+      }
+
+      .time-val {
+        font-size: 20px;
       }
     }
   </style>
 </head>
 <body>
-  <div id="site-nav"></div>
 
-  <section id="homeBannerCarousel" class="carousel slide home-banner-carousel" data-bs-ride="carousel" data-bs-interval="7000" data-bs-pause="hover" aria-label="GMSHOP homepage banners">
-    <div class="carousel-indicators">
-      <button type="button" data-bs-target="#homeBannerCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Show customer app banner"></button>
-      <button type="button" data-bs-target="#homeBannerCarousel" data-bs-slide-to="1" aria-label="Show retailer banner"></button>
-      <button type="button" data-bs-target="#homeBannerCarousel" data-bs-slide-to="2" aria-label="Show GMSHOP local shopping banner"></button>
+  <!-- 1 January 2027 Countdown Popup Modal -->
+  <div class="modal-overlay" id="launchModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" id="closeModalBtn" aria-label="Close countdown popup">×</button>
+      <div class="modal-top">
+        <span class="modal-pill">GRAND LAUNCH • 1 JANUARY 2027</span>
+        <h3 id="modalTitle">GMSHOP Full Launch Countdown</h3>
+        <p>Customer, Shopkeeper &amp; Delivery Partner apps go live together on 1 Jan 2027.</p>
+
+        <div class="countdown-grid" aria-live="polite">
+          <div class="time-box">
+            <span class="time-val" id="cdDays">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="cdHours">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="cdMins">00</span>
+            <span class="time-label">Mins</span>
+          </div>
+          <div class="time-box">
+            <span class="time-val" id="cdSecs">00</span>
+            <span class="time-label">Secs</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p>Enter your mobile number for early app download &amp; store onboarding updates:</p>
+        <form id="notifyForm">
+          <div class="notify-row">
+            <input type="tel" id="notifyPhone" placeholder="Enter 10-digit mobile number" pattern="[0-9]{10}" required />
+            <button type="submit" class="btn btn-orange">Notify Me</button>
+          </div>
+        </form>
+        <div class="notify-msg" id="notifyMsg"></div>
+        <button type="button" class="modal-skip" id="skipModalBtn">Continue to Website →</button>
+      </div>
     </div>
-    <div class="carousel-inner">
-      <div class="carousel-item active">
-        <div class="home-banner-slide home-banner-app">
-          <div class="container">
-            <div class="row align-items-center g-4">
-              <div class="col-lg-5">
-                <div class="home-banner-copy">
-                  <span class="home-banner-kicker"><i class="bi bi-phone me-2" aria-hidden="true"></i>GMSHOP CUSTOMER APP</span>
-                  <h1 class="display-5">Your neighborhood shop, just a tap away.</h1>
-                  <p class="lead mt-3">Discover the planned GMSHOP app experience—from signing in to shopping and tracking your order.</p>
-                  <a class="btn btn-light btn-lg fw-bold mt-2" href="download.html">Get GMSHOP App</a>
-                  <p class="small mt-3 mb-0 text-white-50">App download details will be shared when available.</p>
-                </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/gmshop-logo.jpeg" alt="GMSHOP" class="brand-logo">
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#download-apps">Download Apps</a>
+        <a href="#catalog">Catalog</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#partners">For Shopkeepers &amp; Riders</a>
+        <a href="#complaint">Register Complaint</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-right">
+        <button type="button" class="nav-timer-btn" id="openModalBtn">1 Jan 2027</button>
+        <a href="#download-apps" class="nav-cta">Get the App</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Slider Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="slider-wrapper" id="heroSlider">
+        <button class="slider-arrow slider-prev" type="button" id="prevSlide" aria-label="Previous slide">‹</button>
+        <button class="slider-arrow slider-next" type="button" id="nextSlide" aria-label="Next slide">›</button>
+
+        <div class="slides-track" id="slidesTrack">
+          <!-- Slide 1: Customers -->
+          <div class="slide slide-1">
+            <div>
+              <span class="hero-tag">GMSHOP — AAPKI HAR ZAROORAT, GHAR TAK TEZI SE</span>
+              <h1>Your Neighborhood Stores, Delivered Fast.</h1>
+              <p>
+                Order groceries and daily essentials from trusted local shops and track your delivery live inside the GMSHOP Customer App.
+              </p>
+              <div class="hero-actions">
+                <a href="#download-apps" class="btn btn-white">Download Mobile Apps</a>
+                <a href="#complaint" class="btn btn-glass">Register a Complaint</a>
               </div>
-              <div class="col-lg-7">
-                <div class="home-banner-app-steps">
-                  <div class="home-banner-mini-step">
-                    <i class="bi bi-download" aria-hidden="true"></i>
-                    <strong>Get the app</strong>
-                    <span>Find download details on GMSHOP.</span>
-                  </div>
-                  <div class="home-banner-mini-step">
-                    <i class="bi bi-phone-vibrate" aria-hidden="true"></i>
-                    <strong>Sign in with OTP</strong>
-                    <span>Access your customer account.</span>
-                  </div>
-                  <div class="home-banner-mini-step">
-                    <i class="bi bi-bag-check" aria-hidden="true"></i>
-                    <strong>Start shopping</strong>
-                    <span>Explore local products in the app.</span>
-                  </div>
-                </div>
+            </div>
+            <div class="hero-info-box">
+              <strong>How This Portal Works</strong>
+              <ul>
+                <li><strong>Place &amp; Track Orders:</strong> Done directly inside the GMSHOP Customer App.</li>
+                <li><strong>3 Separate Apps:</strong> Built for Customers, Shopkeepers, and Delivery Partners.</li>
+                <li><strong>Grand Launch:</strong> Full rollout on 1 January 2027.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Slide 2: Shopkeepers -->
+          <div class="slide slide-2">
+            <div>
+              <span class="hero-tag">FOR LOCAL RETAILERS &amp; SHOPKEEPERS</span>
+              <h2>Bring Your Local Store Online on GMSHOP.</h2>
+              <p>
+                Reach nearby customers, manage product stock and prices from your phone, and receive instant local orders with transparent payouts.
+              </p>
+              <div class="hero-actions">
+                <a href="#partners" class="btn btn-white">Start Retailer Enquiry</a>
+                <a href="#download-apps" class="btn btn-glass">Get Shopkeeper App</a>
               </div>
+            </div>
+            <div class="hero-info-box">
+              <strong>Shopkeeper Benefits</strong>
+              <ul>
+                <li><strong>Zero Tech Hassle:</strong> Easy mobile catalog &amp; price management.</li>
+                <li><strong>Nearby Demand:</strong> Get orders directly from your neighborhood.</li>
+                <li><strong>Fast Onboarding:</strong> Quick verification with basic shop documents.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Slide 3: Delivery Partners -->
+          <div class="slide slide-3">
+            <div>
+              <span class="hero-tag">FOR LOCAL DELIVERY PARTNERS</span>
+              <h2>Deliver in Your Area &amp; Earn Reliably.</h2>
+              <p>
+                Join GMSHOP Delivery to pick up orders from local shops and deliver to nearby homes with simple in-app navigation and trip tracking.
+              </p>
+              <div class="hero-actions">
+                <a href="#partners" class="btn btn-white">Join as Delivery Partner</a>
+                <a href="#download-apps" class="btn btn-glass">Get Delivery App</a>
+              </div>
+            </div>
+            <div class="hero-info-box">
+              <strong>Why Deliver with GMSHOP</strong>
+              <ul>
+                <li><strong>Short Local Routes:</strong> Pickup and drop within neighborhood zones.</li>
+                <li><strong>Simple App Flow:</strong> One-tap pickup &amp; delivery status updates.</li>
+                <li><strong>Clear Earnings:</strong> Track daily completed trips in the app.</li>
+              </ul>
             </div>
           </div>
         </div>
-      </div>
 
-      <div class="carousel-item">
-        <div class="home-banner-slide home-banner-retailer">
-          <div class="container">
-            <div class="row align-items-center g-4">
-              <div class="col-lg-5">
-                <div class="home-banner-copy">
-                  <span class="home-banner-kicker"><i class="bi bi-shop me-2" aria-hidden="true"></i>FOR LOCAL RETAILERS</span>
-                  <h2 class="display-5 fw-bold mt-3">Bring your shop to GMSHOP.</h2>
-                  <p class="lead mt-3">Introduce your store to nearby customers and start a retailer onboarding enquiry.</p>
-                  <button type="button" class="btn btn-light btn-lg fw-bold mt-2" data-bs-toggle="modal" data-bs-target="#homeRetailerModal">Start retailer enquiry</button>
-                  <a class="d-inline-block text-white fw-semibold ms-sm-3 mt-3" href="retailers.html">See onboarding steps</a>
-                </div>
-              </div>
-              <div class="col-lg-7">
-                <div class="home-banner-art">
-                  <div class="home-banner-art-window">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                      <span class="fw-bold"><i class="bi bi-shop-window text-teal me-2" aria-hidden="true"></i>Your local store</span>
-                      <span class="badge rounded-pill text-bg-success">RETAILER PREVIEW</span>
-                    </div>
-                    <h2>Ready to be discovered?</h2>
-                    <p class="small text-secondary mb-0">A digital storefront for your neighborhood business.</p>
-                    <div class="home-banner-art-products" aria-hidden="true">
-                      <span><i class="bi bi-basket2"></i></span>
-                      <span><i class="bi bi-cup-hot"></i></span>
-                      <span><i class="bi bi-house-heart"></i></span>
-                    </div>
-                  </div>
-                  <div class="home-banner-retailer-steps mt-3">
-                    <div class="home-banner-mini-step">
-                      <i class="bi bi-ui-checks" aria-hidden="true"></i>
-                      <strong>Easy application</strong>
-                      <span>Share your store details.</span>
-                    </div>
-                    <div class="home-banner-mini-step">
-                      <i class="bi bi-shield-check" aria-hidden="true"></i>
-                      <strong>Store review</strong>
-                      <span>Understand the next steps.</span>
-                    </div>
-                    <div class="home-banner-mini-step">
-                      <i class="bi bi-person-check" aria-hidden="true"></i>
-                      <strong>Guided onboarding</strong>
-                      <span>Get help preparing your store.</span>
-                    </div>
-                    <div class="home-banner-mini-step">
-                      <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
-                      <strong>Grow local reach</strong>
-                      <span>Help nearby shoppers discover you.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="carousel-item">
-        <div class="home-banner-local">
-          <div class="home-banner-image-wrap">
-            <img class="home-banner-image" src="assets/gmshop-home-banner.jpeg" alt="GMSHOP local shopping and delivery banner">
-          </div>
+        <div class="slider-dots" id="sliderDots" role="tablist" aria-label="Hero slides">
+          <button class="slider-dot active" type="button" data-slide="0" aria-label="Slide 1"></button>
+          <button class="slider-dot" type="button" data-slide="1" aria-label="Slide 2"></button>
+          <button class="slider-dot" type="button" data-slide="2" aria-label="Slide 3"></button>
         </div>
       </div>
     </div>
-    <button class="carousel-control-prev" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="prev" aria-label="Previous banner">
-      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    </button>
-    <button class="carousel-control-next" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="next" aria-label="Next banner">
-      <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    </button>
   </section>
 
-  <main>
-    <section class="py-5" id="why-gmshop">
-      <div class="container py-lg-3">
-        <div class="text-center mx-auto mb-4" style="max-width: 720px">
-          <span class="text-brand fw-bold small text-uppercase">Local shopping, made simple</span>
-          <h2 class="fw-bold mt-2">Why GMSHOP?</h2>
-          <p class="text-secondary mb-0">A convenient way to explore neighborhood stores and see product information before continuing to GMSHOP.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-md-4">
-            <article class="home-benefit-card">
-              <span class="home-benefit-icon"><i class="bi bi-geo-alt" aria-hidden="true"></i></span>
-              <h3 class="h5 fw-bold">Discover local stores</h3>
-              <p class="text-secondary mb-0">Explore a neighborhood-focused catalog of everyday products and local retailers.</p>
-            </article>
-          </div>
-          <div class="col-md-4">
-            <article class="home-benefit-card">
-              <span class="home-benefit-icon teal"><i class="bi bi-card-text" aria-hidden="true"></i></span>
-              <h3 class="h5 fw-bold">Know the product details</h3>
-              <p class="text-secondary mb-0">Check the item description, pack size, listed price and store from one place.</p>
-            </article>
-          </div>
-          <div class="col-md-4">
-            <article class="home-benefit-card">
-              <span class="home-benefit-icon blue"><i class="bi bi-qr-code-scan" aria-hidden="true"></i></span>
-              <h3 class="h5 fw-bold">Continue with a QR scan</h3>
-              <p class="text-secondary mb-0">Choose “Add to Cart” to open a QR code for gmshop.in. This website does not place orders.</p>
-            </article>
-          </div>
-        </div>
+  <!-- 3-App Download Grid -->
+  <section class="section" id="download-apps">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">3 DEDICATED APPS</span>
+        <h2 class="section-title">Select Your Role to Download the Right App</h2>
+        <p class="section-subtitle">
+          Make sure you install the app built for your account type—Customer, Shopkeeper, or Delivery Partner.
+        </p>
       </div>
-    </section>
 
-    <section class="py-5 bg-white" id="how-it-works">
-      <div class="container py-lg-3">
-        <div class="text-center mx-auto mb-4" style="max-width: 720px">
-          <span class="text-brand fw-bold small text-uppercase">Four simple steps</span>
-          <h2 class="fw-bold mt-2">How it works</h2>
-          <p class="text-secondary mb-0">Browse products on the website, then scan to open GMSHOP on your phone.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number">1</span>
-              <h3 class="h6 fw-bold">Browse the catalog</h3>
-              <p class="small text-secondary mb-0">Search or filter the product list by category.</p>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number">2</span>
-              <h3 class="h6 fw-bold">View product details</h3>
-              <p class="small text-secondary mb-0">Open a product to review its description, pack size, price and store.</p>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number">3</span>
-              <h3 class="h6 fw-bold">Choose “Add to Cart”</h3>
-              <p class="small text-secondary mb-0">A popup displays a QR code; no cart or checkout is created on this site.</p>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number">4</span>
-              <h3 class="h6 fw-bold">Scan to open GMSHOP</h3>
-              <p class="small text-secondary mb-0">The QR currently opens gmshop.in. It does not transfer the selected product.</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-customer-journey py-5" id="customer-journey">
-      <div class="container py-lg-3">
-        <div class="text-center mx-auto mb-4" style="max-width: 760px">
-          <span class="text-brand fw-bold small text-uppercase">In the GMSHOP customer app</span>
-          <h2 class="fw-bold mt-2">Customer Journey on GMSHOP</h2>
-          <p class="text-secondary mb-0">A planned app journey from sign-in to order tracking—simple steps to shop with local stores.</p>
-        </div>
-        <div class="row g-4">
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number"><i class="bi bi-phone" aria-hidden="true"></i></span>
-              <h3 class="h6 fw-bold">Login with OTP</h3>
-              <p class="small text-secondary mb-0">Sign in to the GMSHOP customer app using a one-time password.</p>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number"><i class="bi bi-search" aria-hidden="true"></i></span>
-              <h3 class="h6 fw-bold">Search &amp; select</h3>
-              <p class="small text-secondary mb-0">Explore nearby stores, search products and select what you need.</p>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number"><i class="bi bi-credit-card" aria-hidden="true"></i></span>
-              <h3 class="h6 fw-bold">Order &amp; pay</h3>
-              <p class="small text-secondary mb-0">Review your cart and pay through the available app checkout options.</p>
-            </article>
-          </div>
-          <div class="col-sm-6 col-lg-3">
-            <article class="home-step-card">
-              <span class="home-step-number"><i class="bi bi-receipt" aria-hidden="true"></i></span>
-              <h3 class="h6 fw-bold">Track with Order ID</h3>
-              <p class="small text-secondary mb-0">Use your Order ID in the app to check the progress of your order.</p>
-            </article>
-          </div>
-        </div>
-        <div class="alert alert-warning border-0 mt-4 mb-0" role="note">
-          <i class="bi bi-info-circle me-1" aria-hidden="true"></i>
-          This describes the planned customer app journey. App ordering and payments are not available on this website; GMSHOP app downloads are coming soon.
-        </div>
-      </div>
-    </section>
-
-    <section class="py-5" id="get-gmshop-app">
-      <div class="container">
-        <div class="home-app-cta p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
+      <div class="apps-grid">
+        <!-- Customer App -->
+        <article class="app-card card-customer">
           <div>
-            <span class="badge rounded-pill bg-white text-dark mb-3"><i class="bi bi-phone me-1" aria-hidden="true"></i>CUSTOMER APP</span>
-            <h2 class="fw-bold mb-2">Get GMSHOP App</h2>
-            <p class="mb-0">The customer app is coming soon. Visit app availability for the latest download information.</p>
+            <span class="role-pill">CUSTOMER APP</span>
+            <h3>GMSHOP Customer</h3>
+            <p>
+              Browse nearby neighborhood stores, order groceries &amp; daily essentials, and track delivery live.
+            </p>
+            <ul class="check-list">
+              <li>Quick mobile OTP login</li>
+              <li>Shop from trusted local retailers</li>
+              <li>Live order &amp; delivery status tracking</li>
+            </ul>
           </div>
-          <a class="btn btn-light btn-lg fw-bold flex-shrink-0" href="download.html">Get GMSHOP App <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i></a>
-        </div>
-      </div>
-    </section>
+          <div class="card-actions">
+            <a href="#customer-download-link" class="btn btn-white">Download Customer App ↗</a>
+            <span class="card-note">Android App • Order &amp; Track Live</span>
+          </div>
+        </article>
 
-    <section class="py-5" id="catalog">
-      <div class="container">
-        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <!-- Shopkeeper App -->
+        <article class="app-card card-shopkeeper">
           <div>
-            <h2 class="fw-bold mb-1">Product catalog</h2>
-            <p class="text-secondary mb-0">View product details here; the website does not place orders.</p>
+            <span class="role-pill">SHOPKEEPER APP</span>
+            <h3>GMSHOP Partner</h3>
+            <p>
+              Take your local store online, manage product prices &amp; stock, and accept incoming orders easily.
+            </p>
+            <ul class="check-list">
+              <li>Easy catalog, stock &amp; price controls</li>
+              <li>Instant alerts for new customer orders</li>
+              <li>Clear payout &amp; settlement history</li>
+            </ul>
           </div>
-          <span class="badge rounded-pill text-bg-light border px-3 py-2">Browse only</span>
-        </div>
+          <div class="card-actions">
+            <a href="#shopkeeper-download-link" class="btn btn-white">Download Shopkeeper App ↗</a>
+            <a href="#partners" class="btn btn-glass">New Store? Onboarding Details</a>
+          </div>
+        </article>
 
-        <div class="alert alert-info border-0 mb-4" role="note">
-          <i class="bi bi-info-circle me-1"></i>
-          “Add to Cart” opens a QR code for <strong>gmshop.in</strong>. No cart or checkout is available on this website.
-        </div>
-
-        <div class="catalog-toolbar mb-4">
-          <label class="input-group">
-            <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
-            <span class="visually-hidden">Search products</span>
-            <input id="product-search" class="form-control" type="search" placeholder="Search products or stores">
-          </label>
-          <div class="category-filters" id="category-filters" aria-label="Filter products by category"></div>
-        </div>
-
-        <div class="row g-4" id="product-grid" aria-live="polite"></div>
-        <p class="small text-secondary mt-4 mb-0">Product names, prices, merchants and availability shown here are sample catalog data.</p>
-      </div>
-    </section>
-
-    <section class="py-5">
-      <div class="container">
-        <div class="home-retailer-cta p-4 p-md-5 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4">
+        <!-- Delivery Partner App -->
+        <article class="app-card card-delivery">
           <div>
-            <span class="badge rounded-pill bg-white text-success mb-3">FOR LOCAL RETAILERS</span>
-            <h2 class="fw-bold mb-2">Want to Shop Online?</h2>
-            <p class="mb-0">Bring your local store to GMSHOP. Start a retailer onboarding enquiry and our team can guide you through the next steps.</p>
+            <span class="role-pill">DELIVERY PARTNER APP</span>
+            <h3>GMSHOP Delivery</h3>
+            <p>
+              Earn flexibly in your own neighborhood by picking up and delivering local store orders.
+            </p>
+            <ul class="check-list">
+              <li>Short-distance local pickup &amp; drop</li>
+              <li>Simple one-tap trip status updates</li>
+              <li>Daily trip &amp; earnings summary</li>
+            </ul>
           </div>
-          <div class="d-flex flex-wrap gap-3">
-            <button type="button" class="btn btn-light btn-lg fw-bold" data-bs-toggle="modal" data-bs-target="#homeRetailerModal">
-              Open retailer form
-            </button>
-            <a class="btn btn-outline-light btn-lg" href="retailers.html">Onboarding details</a>
+          <div class="card-actions">
+            <a href="#delivery-download-link" class="btn btn-white">Download Delivery App ↗</a>
+            <a href="#partners" class="btn btn-glass">Join as Delivery Partner</a>
           </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single Tabbed How It Works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">SIMPLE WORKFLOW</span>
+        <h2 class="section-title">How GMSHOP Works</h2>
+        <p class="section-subtitle">Switch tabs below to see how the platform works for each user.</p>
+      </div>
+
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" type="button" data-tab="customers">For Customers</button>
+        <button class="tab-btn" type="button" data-tab="shopkeepers">For Shopkeepers</button>
+        <button class="tab-btn" type="button" data-tab="riders">For Delivery Partners</button>
+      </div>
+
+      <!-- Customers Tab -->
+      <div class="tab-panel active" id="tab-customers">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Install &amp; Login with OTP</h4>
+          <p>Download the GMSHOP Customer App and sign in securely using your mobile number.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Choose Store &amp; Place Order</h4>
+          <p>Explore nearby neighborhood stores, add daily essentials to your cart, and confirm checkout.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Track Until Doorstep</h4>
+          <p>Follow order packing, rider pickup, and doorstep delivery directly inside the app.</p>
         </div>
       </div>
-    </section>
-  </main>
 
-  <div class="modal fade" id="productDetailsModal" tabindex="-1" aria-labelledby="product-details-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5 fw-bold" id="product-details-title">Product details</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close product details"></button>
+      <!-- Shopkeepers Tab -->
+      <div class="tab-panel" id="tab-shopkeepers">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Submit Store Details</h4>
+          <p>Download the Shopkeeper App or submit a store onboarding inquiry with basic shop details.</p>
         </div>
-        <div class="modal-body">
-          <span class="badge text-bg-light border mb-2" id="product-details-category"></span>
-          <p class="product-description mb-3" id="product-details-description"></p>
-          <dl class="row small mb-0">
-            <dt class="col-4">Price</dt>
-            <dd class="col-8 fw-bold text-brand" id="product-details-price"></dd>
-            <dt class="col-4">Pack / unit</dt>
-            <dd class="col-8" id="product-details-unit"></dd>
-            <dt class="col-4">Store</dt>
-            <dd class="col-8 mb-0" id="product-details-store"></dd>
-          </dl>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Verify &amp; List Products</h4>
+          <p>Once verified by our team, set your store timings and list items with your own prices.</p>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
-          <button type="button" class="btn btn-brand" id="product-details-add">Add to Cart</button>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Pack &amp; Hand Over Orders</h4>
+          <p>Receive instant order notifications, pack items, and hand over to the GMSHOP delivery partner.</p>
+        </div>
+      </div>
+
+      <!-- Riders Tab -->
+      <div class="tab-panel" id="tab-riders">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4>Register in Delivery App</h4>
+          <p>Download the GMSHOP Delivery App and complete quick ID and vehicle verification.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4>Go Online &amp; Accept Trips</h4>
+          <p>Turn on availability during your preferred hours and accept nearby store pickup requests.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4>Deliver &amp; Earn</h4>
+          <p>Pick up from the local shop, deliver to the customer, and track your trip earnings in-app.</p>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="modal fade" id="appQrModal" tabindex="-1" aria-labelledby="app-qr-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header">
-          <h2 class="modal-title fs-5 fw-bold" id="app-qr-title">Continue with GMSHOP</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close QR code"></button>
+  <!-- Partner Onboarding Info -->
+  <section class="section" id="partners">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">GROW WITH GMSHOP</span>
+        <h2 class="section-title">Partner Onboarding Information</h2>
+        <p class="section-subtitle">
+          Everything local shopkeepers and delivery partners need to get started.
+        </p>
+      </div>
+
+      <div class="partner-grid">
+        <!-- Retailer Box -->
+        <div class="partner-box">
+          <span class="partner-badge badge-teal">FOR LOCAL RETAILERS</span>
+          <h3>Bring Your Store Online</h3>
+          <p>
+            Reach nearby customers without building your own app. Manage orders and stock directly from your phone.
+          </p>
+          <div class="doc-list">
+            <strong>Documents Needed for Store Verification:</strong>
+            <ul>
+              <li>Shop Name, Address &amp; Store Front Photo</li>
+              <li>Owner ID Proof &amp; Active Mobile Number</li>
+              <li>Bank Account / UPI Details for Settlements</li>
+              <li>GST / FSSAI License (if applicable to your category)</li>
+            </ul>
+          </div>
+          <a href="#complaint" class="btn btn-primary" onclick="preselectComplaintRole('Shopkeeper', 'Store Onboarding Enquiry')">
+            Start Retailer Enquiry
+          </a>
         </div>
-        <div class="modal-body text-center">
-          <p class="text-secondary mb-2" id="app-qr-product">Scan this code to open GMSHOP on your phone.</p>
-          <div class="app-qr-box" id="app-qr-code" role="img" aria-label="QR code for gmshop.in"></div>
-          <a id="app-qr-link" href="https://gmshop.in" target="_blank" rel="noopener noreferrer">https://gmshop.in</a>
-          <p class="small text-secondary mt-3 mb-0">For now, the QR opens gmshop.in, not a direct app download. It does not transfer this item or place an order.</p>
-          <p class="small text-danger mt-2 mb-0 d-none" id="app-qr-error" role="alert"></p>
+
+        <!-- Delivery Partner Box -->
+        <div class="partner-box">
+          <span class="partner-badge badge-orange">FOR DELIVERY PARTNERS</span>
+          <h3>Earn Locally on Your Schedule</h3>
+          <p>
+            Deliver short-distance neighborhood orders with clear pickup/drop locations and support whenever you need it.
+          </p>
+          <div class="doc-list">
+            <strong>Basic Requirements to Join:</strong>
+            <ul>
+              <li>Android Smartphone with Active Internet</li>
+              <li>Valid Government ID Proof (Aadhaar / Voter ID)</li>
+              <li>Two-Wheeler &amp; Driving License (or Bicycle for short zones)</li>
+              <li>Bank Account / UPI for Payouts</li>
+            </ul>
+          </div>
+          <a href="#complaint" class="btn btn-primary" onclick="preselectComplaintRole('Delivery Partner', 'Rider Onboarding Enquiry')">
+            Apply as Delivery Partner
+          </a>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="modal fade" id="homeRetailerModal" tabindex="-1" aria-labelledby="home-retailer-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
-      <div class="modal-content border-0 shadow">
-        <div class="modal-header">
-          <div>
-            <span class="text-brand fw-bold small text-uppercase">GMSHOP Retailer Onboarding</span>
-            <h2 class="modal-title fs-4 fw-bold mt-1" id="home-retailer-title">Tell us about your store</h2>
-          </div>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close retailer form"></button>
-        </div>
-        <div class="modal-body p-4">
-          <p class="text-secondary">Share your details to start an enquiry. Your email app will open with a draft for you to review.</p>
-          <div class="alert alert-info d-none" data-retailer-form-status role="status" aria-live="polite"></div>
-          <form data-retailer-enquiry-form novalidate>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label for="home-retailer-contact" class="form-label fw-semibold">Your name <span class="text-danger">*</span></label>
-                <input class="form-control" id="home-retailer-contact" name="contactName" autocomplete="name" minlength="2" maxlength="80" required>
-                <div class="invalid-feedback">Please enter your name.</div>
-              </div>
-              <div class="col-md-6">
-                <label for="home-retailer-shop" class="form-label fw-semibold">Shop / business name <span class="text-danger">*</span></label>
-                <input class="form-control" id="home-retailer-shop" name="shopName" autocomplete="organization" minlength="2" maxlength="100" required>
-                <div class="invalid-feedback">Please enter your shop or business name.</div>
-              </div>
-              <div class="col-md-6">
-                <label for="home-retailer-phone" class="form-label fw-semibold">Mobile number <span class="text-danger">*</span></label>
-                <input class="form-control" id="home-retailer-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" pattern="[6-9][0-9]{9}" maxlength="10" placeholder="10-digit mobile number" required>
-                <div class="invalid-feedback">Enter a valid 10-digit Indian mobile number.</div>
-              </div>
-              <div class="col-md-6">
-                <label for="home-retailer-email" class="form-label fw-semibold">Email address <span class="text-danger">*</span></label>
-                <input class="form-control" id="home-retailer-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com" required>
-                <div class="invalid-feedback">Enter a valid email address.</div>
-              </div>
-              <div class="col-md-6">
-                <label for="home-retailer-location" class="form-label fw-semibold">City and shop locality <span class="text-danger">*</span></label>
-                <input class="form-control" id="home-retailer-location" name="location" autocomplete="address-level2" minlength="2" maxlength="120" placeholder="City, area or neighbourhood" required>
-                <div class="invalid-feedback">Please enter your city and shop locality.</div>
-              </div>
-              <div class="col-md-6">
-                <label for="home-retailer-category" class="form-label fw-semibold">Main product category <span class="text-danger">*</span></label>
-                <select class="form-select" id="home-retailer-category" name="category" required>
-                  <option value="" selected disabled>Select a category</option>
-                  <option>Grocery &amp; daily essentials</option>
-                  <option>Fresh food &amp; dairy</option>
-                  <option>Electronics</option>
-                  <option>Fashion &amp; accessories</option>
-                  <option>Home &amp; lifestyle</option>
-                  <option>Other</option>
-                </select>
-                <div class="invalid-feedback">Please select your main product category.</div>
-              </div>
-              <div class="col-12">
-                <label for="home-retailer-message" class="form-label fw-semibold">A little about your store <span class="text-secondary fw-normal">(optional)</span></label>
-                <textarea class="form-control" id="home-retailer-message" name="message" rows="3" maxlength="500" placeholder="What products do you offer?"></textarea>
-              </div>
-              <div class="col-12">
-                <div class="form-check">
-                  <input class="form-check-input" id="home-retailer-consent" name="contactConsent" type="checkbox" value="Yes" required>
-                  <label class="form-check-label small" for="home-retailer-consent">I agree that GMSHOP may contact me about retailer onboarding. <span class="text-danger">*</span></label>
-                  <div class="invalid-feedback">Please confirm before preparing your enquiry.</div>
-                </div>
-              </div>
-              <div class="col-12">
-                <button class="btn btn-brand btn-lg w-100" type="submit">Prepare retailer enquiry</button>
-                <p class="small text-secondary mt-3 mb-0">Your enquiry is sent only after you press Send in your email app. This website does not store applications.</p>
-              </div>
+  <!-- Register Complaint & Support -->
+  <section class="section" id="complaint">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">HELP &amp; GRIEVANCE DESK</span>
+        <h2 class="section-title">Register a Complaint or Enquiry</h2>
+        <p class="section-subtitle">
+          Select your role below so our support team can route your request to the right desk immediately.
+        </p>
+      </div>
+
+      <div class="support-wrap">
+        <form id="complaintForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="userRole">I am a *</label>
+              <select id="userRole" required>
+                <option value="Customer">Customer</option>
+                <option value="Shopkeeper">Shopkeeper / Retailer</option>
+                <option value="Delivery Partner">Delivery Partner</option>
+              </select>
             </div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <div class="modal fade launch-countdown-modal" id="launchCountdownModal" tabindex="-1" aria-labelledby="launch-countdown-title" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
-      <div class="modal-content launch-countdown-content border-0">
-        <button type="button" class="btn-close btn-close-white launch-countdown-close" data-bs-dismiss="modal" aria-label="Close launch countdown"></button>
-        <div class="launch-countdown-decoration launch-countdown-decoration-one" aria-hidden="true"></div>
-        <div class="launch-countdown-decoration launch-countdown-decoration-two" aria-hidden="true"></div>
-        <div class="launch-countdown-body text-center">
-          <span class="launch-countdown-eyebrow"><i class="bi bi-stars me-2" aria-hidden="true"></i>THE NEIGHBOURHOOD IS GETTING CLOSER</span>
-          <div class="launch-countdown-app-icon" aria-hidden="true"><i class="bi bi-bag-heart-fill"></i></div>
-          <p class="launch-countdown-date mb-2">1 January 2027 <span>· IST</span></p>
-          <h2 class="launch-countdown-title" id="launch-countdown-title">The GMSHOP app experience is almost here.</h2>
-          <p class="launch-countdown-copy mx-auto">Your neighbourhood marketplace is coming to your phone. Save the date for the GMSHOP app launch.</p>
+            <div class="form-group">
+              <label for="issueCategory">Issue / Enquiry Type *</label>
+              <select id="issueCategory" required></select>
+            </div>
 
-          <div class="launch-countdown-clock" role="timer" aria-label="Countdown to the GMSHOP app launch" aria-live="off">
-            <div class="launch-countdown-unit"><span id="launch-countdown-days">00</span><small>Days</small></div>
-            <div class="launch-countdown-separator" aria-hidden="true">:</div>
-            <div class="launch-countdown-unit"><span id="launch-countdown-hours">00</span><small>Hours</small></div>
-            <div class="launch-countdown-separator" aria-hidden="true">:</div>
-            <div class="launch-countdown-unit"><span id="launch-countdown-minutes">00</span><small>Minutes</small></div>
-            <div class="launch-countdown-separator" aria-hidden="true">:</div>
-            <div class="launch-countdown-unit"><span id="launch-countdown-seconds">00</span><small>Seconds</small></div>
+            <div class="form-group">
+              <label for="fullName">Your Name *</label>
+              <input type="text" id="fullName" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="mobileNumber">Registered Mobile Number *</label>
+              <input type="tel" id="mobileNumber" placeholder="10-digit mobile number" pattern="[0-9]{10}" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="referenceId">Order ID / Store Name (Optional)</label>
+              <input type="text" id="referenceId" placeholder="e.g., ORD-1042 or Sharma General Store" />
+            </div>
+
+            <div class="form-group full">
+              <label for="message">Describe Your Issue or Enquiry *</label>
+              <textarea id="message" placeholder="Please share details so we can resolve this quickly..." required></textarea>
+            </div>
+
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary">Submit Complaint / Request</button>
+            </div>
           </div>
 
-          <p class="launch-countdown-status" id="launch-countdown-status" aria-live="polite">App download details will be shared here when they are officially available.</p>
-          <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-4">
-            <a class="btn launch-countdown-primary" href="download.html">App availability <i class="bi bi-arrow-up-right ms-1" aria-hidden="true"></i></a>
-            <button type="button" class="btn launch-countdown-secondary" data-bs-dismiss="modal">Maybe later</button>
+          <div class="ticket-alert" id="ticketAlert" role="status"></div>
+        </form>
+
+        <aside class="support-side">
+          <div>
+            <h4>Direct Support Channels</h4>
+            <p>
+              Our support team reviews all complaints within <strong>4 to 24 hours</strong>. For urgent active-order issues, reach out directly:
+            </p>
           </div>
-          <p class="launch-countdown-footnote mb-0">You can close this anytime. We’ll show it once per browser session.</p>
-        </div>
+
+          <div>
+            <div class="contact-item">
+              <span>Support Email</span>
+              support@gmshop.in
+            </div>
+            <div class="contact-item">
+              <span>Helpline Hours</span>
+              Mon – Sun, 8:00 AM – 9:00 PM
+            </div>
+            <div class="contact-item">
+              <span>Official Website</span>
+              gmshop.in
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div id="site-footer"></div>
+  <!-- Product Catalog -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">LOCAL PRODUCT CATALOG</span>
+        <h2 class="section-title">Browse neighborhood products</h2>
+        <p class="section-subtitle">Explore sample listings from local stores. Ordering and checkout are available in the GMSHOP apps.</p>
+      </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-  <script src="js/config.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/retailers.js"></script>
+      <div class="catalog-toolbar">
+        <input id="catalogSearch" class="catalog-search" type="search" placeholder="Search products or stores" aria-label="Search products or stores">
+        <div class="catalog-filters" id="catalogFilters" aria-label="Filter products by category"></div>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 class="section-title">Common Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Can I place an order directly on this website?</summary>
+          <p>
+            No. This website provides platform information, app download links, partner onboarding details, and complaint registration. All product ordering and live tracking happen inside the <strong>GMSHOP Customer App</strong>.
+          </p>
+        </details>
+
+        <details>
+          <summary>Which app should I download?</summary>
+          <p>
+            Download <strong>GMSHOP Customer</strong> to buy items, <strong>GMSHOP Partner</strong> if you own a local shop, or <strong>GMSHOP Delivery</strong> if you want to deliver orders.
+          </p>
+        </details>
+
+        <details>
+          <summary>How do I track or escalate a complaint?</summary>
+          <p>
+            Fill out the <strong>Register a Complaint</strong> form above with your registered mobile number and Order ID (if applicable). Save the generated Ticket ID for reference when speaking with support.
+          </p>
+        </details>
+
+        <details>
+          <summary>How can I request account or data deletion?</summary>
+          <p>
+            You can request account deletion by selecting your role in the complaint form above, choosing <em>Account / Data Deletion Request</em>, and submitting your registered mobile number.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">GMSHOP</div>
+          <p style="font-size: 14px; margin: 0; max-width: 360px;">
+            Hyperlocal shopping and delivery platform connecting neighborhood stores, customers, and delivery partners.
+          </p>
+        </div>
+
+        <div>
+          <h5>Mobile Apps</h5>
+          <ul>
+            <li><a href="#download-apps">Customer App</a></li>
+            <li><a href="#download-apps">Shopkeeper App</a></li>
+            <li><a href="#download-apps">Delivery Partner App</a></li>
+            <li><a href="#partners">Partner Onboarding</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5>Support &amp; Policies</h5>
+          <ul>
+            <li><a href="#complaint">Register Complaint</a></li>
+            <li><a href="#faq">Privacy &amp; Terms Overview</a></li>
+            <li><a href="#complaint" onclick="preselectComplaintRole('Customer', 'Account / Data Deletion Request')">Account Deletion Request</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 GMSHOP. All rights reserved.</span>
+        <span>Orders &amp; Live Tracking available exclusively on GMSHOP Mobile Apps.</span>
+      </div>
+    </div>
+  </footer>
+
   <script>
-    const QR_DESTINATION = 'https://gmshop.in';
-    const PRODUCTS = [
-      { id: 'tomatoes', name: 'Farm Tomatoes & Spinach Pack', category: 'Groceries & Fresh', store: 'GreenLeaf Local Mart', price: 85, unit: '1 kg combo', icon: '🥬', description: 'A sample fresh-produce combination for everyday cooking.' },
-      { id: 'atta', name: 'Chakki Whole Wheat Atta', category: 'Groceries & Fresh', store: 'Annapurna Grain Store', price: 240, unit: '5 kg bag', icon: '🌾', description: 'Sample whole wheat flour listing from a neighbourhood grain store.' },
-      { id: 'cleaner', name: 'Liquid Dish & Surface Cleaner', category: 'Daily Essentials', store: 'Shree Home Supplies', price: 145, unit: '750 ml', icon: '🧴', description: 'Sample household cleaning product listing.' },
-      { id: 'wipes', name: 'Bath Tissue & Soft Wipes Pack', category: 'Daily Essentials', store: 'Shree Home Supplies', price: 190, unit: 'Pack of 4', icon: '🧻', description: 'Sample personal-care and household essentials listing.' },
-      { id: 'charger', name: '65W Fast Wall Charger & Cable', category: 'Electronics', store: 'Metro Tech Counter', price: 899, unit: '1 unit', icon: '🔌', description: 'Sample electronics accessory listing. Check compatibility before purchase.' },
-      { id: 'gift-set', name: 'Festive Scented Candle & Mug Set', category: 'Gifts & Home', store: 'Artisan Corner Shop', price: 549, unit: 'Gift box', icon: '🎁', description: 'Sample home and gifting product listing.' }
+    // =========================================
+    // 1. 1 JANUARY 2027 LAUNCH COUNTDOWN POPUP
+    // =========================================
+    const launchModal = document.getElementById('launchModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const skipModalBtn = document.getElementById('skipModalBtn');
+    const openModalBtn = document.getElementById('openModalBtn');
+
+    // Target: 1 January 2027, 00:00:00 (Local Time)
+    const launchDate = new Date('January 1, 2027 00:00:00').getTime();
+
+    function updateCountdown() {
+      const now = Date.now();
+      const diff = launchDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function openLaunchModal() {
+      launchModal.classList.add('open');
+    }
+
+    function closeLaunchModal() {
+      launchModal.classList.remove('open');
+    }
+
+    // Show popup automatically 1.2s after page load
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(openLaunchModal, 1200);
+    });
+
+    closeModalBtn.addEventListener('click', closeLaunchModal);
+    skipModalBtn.addEventListener('click', closeLaunchModal);
+    openModalBtn.addEventListener('click', openLaunchModal);
+
+    // Close modal when clicking outside card
+    launchModal.addEventListener('click', (e) => {
+      if (e.target === launchModal) {
+        closeLaunchModal();
+      }
+    });
+
+    // Notify Me inside modal
+    const notifyForm = document.getElementById('notifyForm');
+    const notifyMsg = document.getElementById('notifyMsg');
+    notifyForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const phone = document.getElementById('notifyPhone').value;
+      notifyMsg.style.display = 'block';
+      notifyMsg.textContent = `Saved! We will notify ${phone} before our 1 Jan 2027 launch.`;
+      notifyForm.reset();
+    });
+
+    // =========================================
+    // 2. HERO SLIDER (AUTO-PLAY + SWIPE + DOTS)
+    // =========================================
+    const slidesTrack = document.getElementById('slidesTrack');
+    const dots = document.querySelectorAll('.slider-dot');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+    const heroSlider = document.getElementById('heroSlider');
+    const totalSlides = dots.length;
+    let currentSlide = 0;
+    let slideTimer;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      slidesTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === currentSlide);
+      });
+    }
+
+    function startAutoSlide() {
+      slideTimer = setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 5000);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(slideTimer);
+      startAutoSlide();
+    }
+
+    prevBtn.addEventListener('click', () => {
+      goToSlide(currentSlide - 1);
+      resetAutoSlide();
+    });
+
+    nextBtn.addEventListener('click', () => {
+      goToSlide(currentSlide + 1);
+      resetAutoSlide();
+    });
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        goToSlide(Number(dot.dataset.slide));
+        resetAutoSlide();
+      });
+    });
+
+    // Touch swipe support for mobile
+    let touchStartX = 0;
+    heroSlider.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    heroSlider.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diffX = touchStartX - touchEndX;
+      if (Math.abs(diffX) > 45) {
+        if (diffX > 0) {
+          goToSlide(currentSlide + 1);
+        } else {
+          goToSlide(currentSlide - 1);
+        }
+        resetAutoSlide();
+      }
+    }, { passive: true });
+
+    startAutoSlide();
+
+    // =========================================
+    // 3. PRODUCT CATALOG
+    // =========================================
+    const catalogProducts = [
+      { name: 'Farm Tomatoes & Spinach Pack', category: 'Groceries & Fresh', store: 'GreenLeaf Local Mart', price: 85, unit: '1 kg combo', icon: '🥬' },
+      { name: 'Chakki Whole Wheat Atta', category: 'Groceries & Fresh', store: 'Annapurna Grain Store', price: 240, unit: '5 kg bag', icon: '🌾' },
+      { name: 'Liquid Dish & Surface Cleaner', category: 'Daily Essentials', store: 'Shree Home Supplies', price: 145, unit: '750 ml', icon: '🧴' },
+      { name: 'Bath Tissue & Soft Wipes Pack', category: 'Daily Essentials', store: 'Shree Home Supplies', price: 190, unit: 'Pack of 4', icon: '🧻' },
+      { name: '65W Fast Wall Charger & Cable', category: 'Electronics', store: 'Metro Tech Counter', price: 899, unit: '1 unit', icon: '🔌' },
+      { name: 'Festive Scented Candle & Mug Set', category: 'Gifts & Home', store: 'Artisan Corner Shop', price: 549, unit: 'Gift box', icon: '🎁' }
     ];
 
-    const productGrid = document.getElementById('product-grid');
-    const categoryFilters = document.getElementById('category-filters');
-    const searchInput = document.getElementById('product-search');
-    const productDetailsElement = document.getElementById('productDetailsModal');
-    const qrModalElement = document.getElementById('appQrModal');
-    const productDetailsModal = bootstrap.Modal.getOrCreateInstance(productDetailsElement);
-    const qrModal = bootstrap.Modal.getOrCreateInstance(qrModalElement);
-    let activeCategory = 'All';
-    let selectedProductId = null;
+    const catalogGrid = document.getElementById('catalogGrid');
+    const catalogFilters = document.getElementById('catalogFilters');
+    const catalogSearch = document.getElementById('catalogSearch');
+    let activeCatalogCategory = 'All';
 
-    function formatPrice(price) {
+    function formatCatalogPrice(price) {
       return `₹${Number(price).toLocaleString('en-IN')}`;
     }
 
-    function renderCategoryFilters() {
-      const categories = ['All', ...new Set(PRODUCTS.map((product) => product.category))];
-      categoryFilters.innerHTML = categories.map((category) => `
-        <button type="button" class="category-filter${category === activeCategory ? ' active' : ''}"
-                data-category="${category}" aria-pressed="${category === activeCategory}">
+    function renderCatalogFilters() {
+      const categories = ['All', ...new Set(catalogProducts.map((product) => product.category))];
+      catalogFilters.innerHTML = categories.map((category) => `
+        <button type="button" class="catalog-filter${category === activeCatalogCategory ? ' active' : ''}"
+                data-category="${category}" aria-pressed="${category === activeCatalogCategory}">
           ${category}
-        </button>`).join('');
+        </button>
+      `).join('');
     }
 
-    function renderProducts() {
-      const query = searchInput.value.trim().toLowerCase();
-      const visibleProducts = PRODUCTS.filter((product) => {
-        const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
+    function renderCatalog() {
+      const query = catalogSearch.value.trim().toLowerCase();
+      const visibleProducts = catalogProducts.filter((product) => {
+        const matchesCategory = activeCatalogCategory === 'All' || product.category === activeCatalogCategory;
         const matchesQuery = `${product.name} ${product.category} ${product.store}`.toLowerCase().includes(query);
         return matchesCategory && matchesQuery;
       });
 
       if (visibleProducts.length === 0) {
-        productGrid.innerHTML = '<div class="col-12"><p class="text-secondary mb-0">No matching products found.</p></div>';
+        catalogGrid.innerHTML = '<p class="catalog-empty">No matching products found.</p>';
         return;
       }
 
-      productGrid.innerHTML = visibleProducts.map((product) => `
-        <div class="col-sm-6 col-lg-4">
-          <article class="product-card">
-            <div class="product-img" aria-hidden="true">${product.icon}</div>
-            <div class="product-body">
-              <span class="product-cat">${product.category}</span>
-              <h3 class="h6 fw-bold mb-1">${product.name}</h3>
-              <span class="product-retailer">${product.store} · ${product.unit}</span>
-              <span class="product-price mt-2">${formatPrice(product.price)}</span>
-              <div class="catalog-item-actions">
-                <button type="button" class="btn btn-outline-brand btn-sm" data-details-id="${product.id}">Details</button>
-                <button type="button" class="btn btn-brand btn-sm" data-add-id="${product.id}">Add to Cart</button>
-              </div>
-            </div>
-          </article>
-        </div>`).join('');
+      catalogGrid.innerHTML = visibleProducts.map((product) => `
+        <article class="catalog-card">
+          <div class="catalog-icon" aria-hidden="true">${product.icon}</div>
+          <div class="catalog-body">
+            <span class="catalog-category">${product.category}</span>
+            <h3>${product.name}</h3>
+            <span class="catalog-store">${product.store}</span>
+            <span class="catalog-unit">${product.unit}</span>
+            <span class="catalog-price">${formatCatalogPrice(product.price)}</span>
+            <a class="btn-outline" href="#download-apps">View in GMSHOP App</a>
+          </div>
+        </article>
+      `).join('');
     }
 
-    function showQrModal(productId) {
-      const product = PRODUCTS.find((item) => item.id === productId);
-      document.getElementById('app-qr-product').textContent = product
-        ? `Selected item: ${product.name}. Scan to open gmshop.in; the selection is not transferred.`
-        : 'Scan this code to open gmshop.in on your phone.';
+    catalogFilters.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-category]');
+      if (!button) return;
+      activeCatalogCategory = button.dataset.category;
+      renderCatalogFilters();
+      renderCatalog();
+    });
 
-      const qrBox = document.getElementById('app-qr-code');
-      const error = document.getElementById('app-qr-error');
-      qrBox.replaceChildren();
-      error.classList.add('d-none');
-      document.getElementById('app-qr-link').href = QR_DESTINATION;
-      document.getElementById('app-qr-link').textContent = 'gmshop.in';
+    catalogSearch.addEventListener('input', renderCatalog);
+    renderCatalogFilters();
+    renderCatalog();
 
-      if (typeof QRCode === 'undefined') {
-        error.textContent = 'QR code could not be loaded. Open gmshop.in using the link above.';
-        error.classList.remove('d-none');
-      } else {
-        new QRCode(qrBox, {
-          text: QR_DESTINATION,
-          width: 200,
-          height: 200,
-          colorDark: '#0f172a',
-          colorLight: '#ffffff',
-          correctLevel: QRCode.CorrectLevel.M
-        });
+    // =========================================
+    // 4. TAB SWITCHING FOR HOW IT WORKS
+    // =========================================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        tabPanels.forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // =========================================
+    // 4. ROLE-BASED COMPLAINT FORM
+    // =========================================
+    const roleCategories = {
+      'Customer': [
+        'Order Delay / Delivery Issue',
+        'Missing or Damaged Item',
+        'Payment or Refund Query',
+        'Customer App Login / Technical Issue',
+        'Account / Data Deletion Request',
+        'General Feedback'
+      ],
+      'Shopkeeper': [
+        'Store Onboarding Enquiry',
+        'Store Verification / Activation',
+        'Payout or Settlement Query',
+        'Product Catalog / Pricing Help',
+        'Order Dispute',
+        'Shopkeeper App Technical Issue'
+      ],
+      'Delivery Partner': [
+        'Rider Onboarding Enquiry',
+        'Document / ID Verification',
+        'Trip Payout or Incentive Query',
+        'Pickup / Drop Issue',
+        'Delivery App / GPS Issue'
+      ]
+    };
+
+    const roleSelect = document.getElementById('userRole');
+    const categorySelect = document.getElementById('issueCategory');
+
+    function populateCategories(role, preferredCategory) {
+      const options = roleCategories[role] || [];
+      categorySelect.innerHTML = options
+        .map((opt) => `<option value="${opt}">${opt}</option>`)
+        .join('');
+      if (preferredCategory && options.includes(preferredCategory)) {
+        categorySelect.value = preferredCategory;
       }
-
-      qrModal.show();
     }
 
-    function showProductDetails(productId) {
-      const product = PRODUCTS.find((item) => item.id === productId);
-      if (!product) return;
+    roleSelect.addEventListener('change', () => {
+      populateCategories(roleSelect.value);
+    });
 
-      selectedProductId = product.id;
-      document.getElementById('product-details-title').textContent = product.name;
-      document.getElementById('product-details-category').textContent = product.category;
-      document.getElementById('product-details-description').textContent = product.description;
-      document.getElementById('product-details-price').textContent = formatPrice(product.price);
-      document.getElementById('product-details-unit').textContent = product.unit;
-      document.getElementById('product-details-store').textContent = product.store;
-      productDetailsModal.show();
+    function preselectComplaintRole(role, category) {
+      roleSelect.value = role;
+      populateCategories(role, category);
     }
 
-    categoryFilters.addEventListener('click', (event) => {
-      const button = event.target instanceof Element ? event.target.closest('[data-category]') : null;
-      if (!button) return;
-      activeCategory = button.dataset.category;
-      renderCategoryFilters();
-      renderProducts();
+    populateCategories('Customer');
+
+    const complaintForm = document.getElementById('complaintForm');
+    const ticketAlert = document.getElementById('ticketAlert');
+
+    complaintForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ticketId = 'GMS-' + Math.floor(100000 + Math.random() * 900000);
+      const role = roleSelect.value;
+      const category = categorySelect.value;
+
+      ticketAlert.style.display = 'block';
+      ticketAlert.innerHTML = `
+        <strong>Request Recorded — Ticket ID: ${ticketId}</strong><br>
+        Thank you! Your <em>${role}</em> request regarding <strong>${category}</strong> has been logged. Please keep this Ticket ID for reference.
+      `;
+      complaintForm.reset();
+      populateCategories('Customer');
     });
-
-    productGrid.addEventListener('click', (event) => {
-      const button = event.target instanceof Element ? event.target.closest('[data-add-id], [data-details-id]') : null;
-      if (!button) return;
-
-      if (button.dataset.addId) showQrModal(button.dataset.addId);
-      else showProductDetails(button.dataset.detailsId);
-    });
-
-    searchInput.addEventListener('input', renderProducts);
-
-    document.getElementById('product-details-add').addEventListener('click', () => {
-      productDetailsElement.addEventListener('hidden.bs.modal', () => showQrModal(selectedProductId), { once: true });
-      productDetailsModal.hide();
-    });
-
-    renderCategoryFilters();
-    renderProducts();
   </script>
-  <script src="js/launch-countdown.js"></script>
 </body>
 </html>
